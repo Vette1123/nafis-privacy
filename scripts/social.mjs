@@ -5,7 +5,7 @@
 // sameAs, who: 'owner' in the Person's.
 export const SOCIAL = [
   { key: 'telegram', who: 'app', url: 'https://t.me/nafis_app' },
-  { key: 'tiktok', who: 'owner', url: 'https://www.tiktok.com/@vetteop' },
+  { key: 'tiktok', who: 'gaming', url: 'https://www.tiktok.com/@vetteop' },
   { key: 'x', who: 'owner', url: 'https://x.com/Sadge1996' },
   { key: 'linkedin', who: 'owner', url: 'https://www.linkedin.com/in/mgado' },
 ];
