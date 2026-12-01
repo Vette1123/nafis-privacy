@@ -338,12 +338,12 @@ test('every indexable page lists the profiles in sameAs', async () => {
   }
 });
 
-test('the policy page carries a BreadcrumbList that matches its first visible trail', () => {
-  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+for (const page of ['index', 'delete-account', 'delete-data', 'terms']) test(`${page}.html carries a BreadcrumbList that matches its first visible trail`, () => {
+  const html = fs.readFileSync(new URL(`../${page}.html`, import.meta.url), 'utf8');
   const lists = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((n) => n['@type'] === 'BreadcrumbList');
   assert.equal(lists.length, 1);
   const items = lists[0].itemListElement;
-  assert.deepEqual(items.map((i) => i.item), [`${B}/go`, `${B}/privacy`]);
+  assert.deepEqual(items.map((i) => i.item), [`${B}/go`, page === 'index' ? `${B}/privacy` : `${B}/${page}.html`]);
   const trails = html.match(/<nav class="crumbs"[\s\S]*?<\/nav>/g) ?? [];
   assert.equal(trails.length, 2, 'one trail per language');
   const visible = [...trails[0].matchAll(/<li[^>]*>(?:<a [^>]*>)?([^<]+)/g)].map((m) => m[1]);
@@ -367,4 +367,10 @@ test('a feature page loads its images from the host that served it', async () =>
   assert.equal(localImages(html, 'features/en/index.html'), html);
   assert.equal(localImages(html, 'go.html'), html);
   assert.equal(localImages(ar, 'features/budget.html'), ar);
+});
+
+test('every feature page is related from at least two others', async () => {
+  const { FEATURES } = await import('./features-data.mjs');
+  const weak = FEATURES.map((p) => [p.slug, FEATURES.filter((o) => o.related.includes(p.slug)).length]).filter(([, n]) => n < 2);
+  assert.deepEqual(weak, []);
 });

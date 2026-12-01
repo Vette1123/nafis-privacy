@@ -12,7 +12,7 @@ export const FEATURES = [
   {
     slug: 'gold-price-today',
     shot: 'home',
-    related: ['street-dollar', 'gold-portfolio', 'price-alerts'],
+    related: ['street-dollar', 'gold-portfolio', 'gold-news'],
     en: {
       name: 'Gold price today',
       h1: "Today's gold price, the way your market trades it",
@@ -312,7 +312,7 @@ export const FEATURES = [
   },
   {
     slug: 'nafis-compass',
-    related: ['street-dollar', 'gold-price-history', 'price-alerts'],
+    related: ['street-dollar', 'gold-price-history', 'gold-news'],
     en: {
       name: 'The Nafis Compass',
       h1: 'One honest read on gold: buy, watch or wait',

@@ -21,3 +21,4 @@
 | 2026-11-17 | [Telegram channel](2026-11-17-telegram-channel.md) | A new app profile goes in social.mjs; pnpm check names every page that still lacks it. |
 | 2026-11-24 | [Description bound 160](2026-11-24-description-160.md) | The kit allowed 170 while www fails anything over 160; the kit now enforces www's bound. |
 | 2026-11-27 | [Gold portfolio steps](2026-11-27-gold-portfolio-steps.md) | A style only some pages need ships with them; a shared partial edit re-dates all 22 pages in lastmod.json. |
+| 2026-12-01 | [Breadcrumbs on three legal pages, links to gold news](2026-12-01-breadcrumbs-and-gold-news.md) | A fix made on one page of a family goes to the whole family in the same commit. |
