@@ -55,3 +55,17 @@ test('a page with an FAQ says so in JSON-LD, with the same questions it shows', 
   for (const [q] of FEATURES.find((f) => f.slug === 'price-alerts').en.faq) assert.ok(html.includes(`<summary>${q}</summary>`));
   assert.match(html, /"applicationCategory":"FinanceApplication"/);
 });
+
+// 4 Dec 2026 audit: the zakat and Compass pages promised "methodology pages" behind every number,
+// and the web has none (the app has one screen, for prices). The zakat page never said what
+// nisab is. A page states what the app does: lib/vault/value.ts zakatInfo, 85 g at the sell price.
+test('no page promises a methodology page; the zakat page says what nisab is and that it is no fatwa', () => {
+  const text = (lang) => JSON.stringify(FEATURES.map((f) => f[lang]));
+  assert.doesNotMatch(text('en'), /methodology page/i);
+  assert.doesNotMatch(text('ar'), /صفحات? المنهجية|صفحة منهجية/);
+  const zakat = FEATURES.find((f) => f.slug === 'zakat-calculator');
+  assert.match(JSON.stringify(zakat.en), /85 g of pure gold/);
+  assert.match(JSON.stringify(zakat.ar), /٨٥ جرامًا من الذهب الخالص/);
+  assert.match(JSON.stringify(zakat.en.faq), /fatwa/);
+  assert.match(JSON.stringify(zakat.ar.faq), /فتوى/);
+});
