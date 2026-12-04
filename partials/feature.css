@@ -10,7 +10,7 @@
 .cards { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .cards a { display: block; height: 100%; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; color: inherit; }
 .cards a:hover { border-color: var(--gold); }
-.cards b { display: block; font-size: 17px; line-height: 1.5; }
+.cards h3 { display: block; margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; }
 .cards span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.7; color: var(--soft); }
 .sec .meta { margin-top: 14px; }
 @media (max-width: 860px) { .head.split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .points { grid-template-columns: minmax(0, 1fr); } }

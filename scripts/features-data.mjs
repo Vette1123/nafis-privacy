@@ -27,6 +27,15 @@ export const FEATURES = [
         'Prices are cached, so Nafis opens instantly and keeps working without a connection.',
         'Home-screen widgets for gold and the dollar on Android, keeping themselves fresh.',
       ],
+      // From the app's "How prices are calculated" screen (lib/i18n/strings.ts method*).
+      stepsH: 'How the price is made',
+      steps: [
+        'Nafis takes the global gold price per ounce from public sources.',
+        'It converts it to your currency at the market exchange rate (the market dollar, دولار الصاغة), not a fixed official rate.',
+        'On every refresh it calibrates against two independent sagha boards. When both agree, your per-karat price is the sagha price, and the buy and sell spread is read off the same board.',
+        "Prices refresh every few minutes while the app is open, and the home screen shows the last update. Metals stop trading over the weekend, and Nafis labels the numbers as Friday's close.",
+        'The prices are indicative, for tracking only, and may differ from your local shop. In the app, “How prices are calculated” (Settings, under About) explains each step.',
+      ],
       faq: [
         ['Which gold price does Nafis show?', 'The local buy and sell price per gram for 24K, 22K, 21K and 18K. It blends international spot with the local market dollar, so it matches your jeweller.'],
         ['Which countries does Nafis cover?', 'Egypt and the Gulf: Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain and Oman. Nafis finds your country automatically, or you pick it.'],
@@ -46,6 +55,14 @@ export const FEATURES = [
         'جنيهات الذهب (الكامل والنصف والربع) بأسعار فورية.',
         'الأسعار محفوظة على هاتفك، فيفتح نفيس فورًا ويكمل عمله دون اتصال.',
         'ويدجت للذهب وويدجت للدولار على الشاشة الرئيسية في الأندرويد، يحدّثان نفسيهما.',
+      ],
+      stepsH: 'كيف يُحسب السعر',
+      steps: [
+        'يأخذ نفيس سعر الذهب العالمي للأونصة من مصادر عامة.',
+        'ثم يحوّله إلى عملتك بسعر صرف السوق (دولار الصاغة)، لا بسعر رسمي ثابت.',
+        'وفي كل تحديث يعاير السعر على لوحتين مستقلتين لأسعار الصاغة. فإذا اتفقتا كان سعر العيار عندك هو سعر الصاغة نفسه، ويُقرأ فرق البيع والشراء من اللوحة نفسها.',
+        'تتحدّث الأسعار كل بضع دقائق والتطبيق مفتوح، ويظهر وقت آخر تحديث على الشاشة الرئيسية. وفي عطلة نهاية الأسبوع يتوقف تداول المعادن، فيوضّح نفيس أنها أسعار إقفال الجمعة.',
+        'الأسعار استرشادية للمتابعة فقط، وقد تختلف عن سعر محلّك. وفي التطبيق، صفحة «كيف نحسب الأسعار» (الإعدادات، قسم عن التطبيق) تشرح كل خطوة.',
       ],
       faq: [
         ['أي سعر للذهب يعرضه نفيس؟', 'سعر البيع والشراء المحلي للجرام لعيار ٢٤ و٢٢ و٢١ و١٨، ممزوجًا بين السعر العالمي ودولار الصاغة ليطابق صائغك.'],
@@ -195,10 +212,10 @@ export const FEATURES = [
       name: 'محفظة الذهب',
       h1: 'ذهبك بقيمة ما ستقبضه فعلًا عند البيع',
       title: 'محفظة الذهب وقيمته عند البيع | نفيس',
-      description: 'أضف ذهبك وفضتك وعملاتك الرقمية وتابع قيمتها عند البيع لحظةً بلحظة شاملةً المصنعية، وسجّل عمليات البيع وأهداف الادخار في نفيس.',
-      lede: 'المحفظة تحتسب المصنعية، فترى ما ستقبضه اليوم لا رقمًا لن تراه.',
+      description: 'أضف ذهبك وفضتك وعملاتك الرقمية وتابع قيمتها عند البيع لحظةً بلحظة بعد خصم المصنعية، وسجّل عمليات البيع وأهداف الادخار في نفيس.',
+      lede: 'المحفظة تخصم المصنعية التي لا يردّها المحل، فترى ما ستقبضه اليوم لا رقمًا لن تراه.',
       points: [
-        'أضف الذهب والفضة والعملات الرقمية وتابع قيمتها عند البيع لحظةً بلحظة، شاملةً المصنعية.',
+        'أضف الذهب والفضة والعملات الرقمية وتابع قيمتها عند البيع لحظةً بلحظة، بعد خصم المصنعية.',
         'صورة تذكارية لكل قطعة، وسجل لعملية البيع مع الربح أو الخسارة بوضوح.',
         'أهداف ادخار، وقيمة محفظتك عبر الوقت، وتوزيع أصولك.',
         'سجل بما أخذه منك كل صائغ.',

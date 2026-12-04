@@ -55,7 +55,7 @@ export const cta = (lang, ui, campaign) => `
       </section>`;
 
 export const cards = (items) =>
-  `<ul class="cards">${items.map(({ href, title, text }) => `<li><a href="${href}"><b>${esc(title)}</b><span>${esc(text)}</span></a></li>`).join('')}</ul>`;
+  `<ul class="cards">${items.map(({ href, title, text }) => `<li><a href="${href}"><h3>${esc(title)}</h3><span>${esc(text)}</span></a></li>`).join('')}</ul>`;
 
 // The JSON-LD graph. The app node is the install page's own (same @id), so every page points
 // at one MobileApplication. FAQPage only when the page shows the same questions.

@@ -69,3 +69,32 @@ test('no page promises a methodology page; the zakat page says what nisab is and
   assert.match(JSON.stringify(zakat.en.faq), /fatwa/);
   assert.match(JSON.stringify(zakat.ar.faq), /فتوى/);
 });
+
+// 4 Dec 2026 audit: the gold price page said where its number comes from in one line and never
+// how fresh it is. The app's "How prices are calculated" screen (lib/i18n/strings.ts method*)
+// says both; the page now walks the same steps.
+test('the gold price page says where the price comes from, how fresh it is, and that it is indicative', () => {
+  const gold = FEATURES.find((f) => f.slug === 'gold-price-today');
+  for (const lang of ['en', 'ar']) assert.equal(gold[lang].steps?.length, 5, lang);
+  assert.match(gold.en.steps.join(' '), /two independent sagha boards/);
+  assert.match(gold.en.steps.join(' '), /Friday's close/);
+  assert.match(gold.en.steps.join(' '), /indicative/);
+  assert.match(gold.ar.steps.join(' '), /لوحتين مستقلتين/);
+  assert.match(gold.ar.steps.join(' '), /إقفال الجمعة/);
+  assert.match(gold.ar.steps.join(' '), /استرشادية/);
+});
+
+test('hub and related cards title each feature with a heading', () => {
+  const hub = buildAll().get('features/index.html');
+  const titles = [...hub.matchAll(/<ul class="cards">[\s\S]*?<\/ul>/g)].join('');
+  assert.equal((titles.match(/<h3>/g) ?? []).length, FEATURES.length);
+  assert.doesNotMatch(titles, /<b>/);
+});
+
+// 4 Dec 2026: the Arabic portfolio copy said the value was «شاملةً المصنعية» (including the making
+// charge), the opposite of the app and of the page's own steps: a shop never pays it back.
+test('the Arabic portfolio copy never says the value includes the making charge', () => {
+  const p = FEATURES.find((f) => f.slug === 'gold-portfolio').ar;
+  assert.doesNotMatch(JSON.stringify(p), /شاملةً المصنعية|تحتسب المصنعية،/);
+  assert.match(p.description, /بعد خصم المصنعية/);
+});
