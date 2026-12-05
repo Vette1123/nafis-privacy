@@ -1,0 +1,54 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "*.html",
+          "features/**",
+          "partials/theme.css",
+          "reciters/**"
+        ],
+        "createdAt": "2026-12-05T07:59:24.011Z",
+        "reason": "Deliberate hero grid shared with the install page; see the .head::after/.hero::after comments in partials/theme.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "*.html",
+          "features/**",
+          "reciters/**"
+        ],
+        "createdAt": "2026-12-05T07:59:24.116Z",
+        "reason": "Static-only: .switch buttons carry 0 16px padding at 44px height, details rows pad their summary 18px, .table-scroll cells pad 12px 16px; the rendered scan at 1280 and 390 does not fire"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "go-ar.html",
+          "go.html",
+          "go.template.html",
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T07:59:24.253Z",
+        "reason": "Static-only misread (kicker inside h1, tile h2); the rendered scan at 1280 and 390 does not fire"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "*.html",
+          "features/**",
+          "partials/theme.css"
+        ],
+        "createdAt": "2026-12-05T07:59:24.361Z",
+        "reason": "The brand: the Nafis app's light theme Champagne is warm cream #F4EDDE (nafis/lib/theme/palettes.ts); the site matches the app"
+      }
+    ]
+  }
+}

@@ -144,7 +144,7 @@ test('doc: the policy contents sit beside the text on wide screens', async () =>
   const doc = readFileSync(new URL('../partials/doc.css', import.meta.url), 'utf8');
   const wide = doc.match(/@media \(min-width: 1100px\) \{([^]*?)\n\}/)?.[1] ?? '';
   assert.match(wide, /\.prose > \.toc\s*\{[^}]*position:\s*sticky/);
-  assert.match(wide, /grid-template-columns:\s*minmax\(0, 72ch\)/);
+  assert.match(wide, /grid-template-columns:\s*minmax\(0, 62ch\)/);
 });
 
 // 6 Nov: every page drew its own header. The install page had a lone "العربية" link and its own

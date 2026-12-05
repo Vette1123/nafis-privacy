@@ -23,3 +23,4 @@
 | 2026-11-27 | [Gold portfolio steps](2026-11-27-gold-portfolio-steps.md) | A style only some pages need ships with them; a shared partial edit re-dates all 22 pages in lastmod.json. |
 | 2026-12-01 | [Breadcrumbs on three legal pages, links to gold news](2026-12-01-breadcrumbs-and-gold-news.md) | A fix made on one page of a family goes to the whole family in the same commit. |
 | 2026-12-01 | [The Person entity carries no gaming handle](2026-12-01-one-person-entity.md) | Pages that share an @id are one entity: their sameAs lists add up. |
+| 2026-12-05 | [Design detector pass](2026-12-05-design-detector-pass.md) | The reading-column cap lives in every grid that holds .prose; fix the partial and rebuild |
