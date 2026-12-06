@@ -3,6 +3,9 @@
 // is not a file, a related card that points nowhere, a title that Google would cut.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { FEATURES, UI } from './features-data.mjs';
 import { buildAll } from './build-features.mjs';
 
@@ -89,6 +92,27 @@ test('hub and related cards title each feature with a heading', () => {
   const titles = [...hub.matchAll(/<ul class="cards">[\s\S]*?<\/ul>/g)].join('');
   assert.equal((titles.match(/<h3>/g) ?? []).length, FEATURES.length);
   assert.doesNotMatch(titles, /<b>/);
+});
+
+// 6 Dec 2026: Google crawled the English feature pages and declined to index them ("Crawled -
+// currently not indexed"); gold-news had 237 words of <main>. Every feature page needs real depth.
+test('every built feature page has enough words in <main>', () => {
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const words = (file) => {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+    const text = main.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+    return text.split(/\s+/).filter(Boolean).length;
+  };
+  const fails = [];
+  for (const [dir, min] of [['features/en', 700], ['features', 550]]) {
+    for (const f of FEATURES) {
+      const file = `${dir}/${f.slug}.html`;
+      const n = words(file);
+      if (n < min) fails.push(`${file}: ${n} words in <main>, need ${min}`);
+    }
+  }
+  assert.deepEqual(fails, []);
 });
 
 // 4 Dec 2026: the Arabic portfolio copy said the value was «شاملةً المصنعية» (including the making

@@ -59,7 +59,20 @@ ${c.steps ? `
 ${c.steps.map((s) => `          <li>${esc(s)}</li>`).join('\n')}
         </ol>
       </section>
-` : ''}
+` : ''}${c.how ? `
+      ${c.steps ? '' : `<style>${STEPS_CSS}</style>
+      `}<section class="sec">
+        <h2>${esc(ui.howH)}</h2>
+        <ol class="points steps how">
+${c.how.map((s) => `          <li>${esc(s)}</li>`).join('\n')}
+        </ol>
+      </section>
+` : ''}${(c.sections ?? []).map(([h, p]) => `
+      <section class="sec">
+        <h2>${esc(h)}</h2>
+        <p>${esc(p)}</p>
+      </section>
+`).join('')}
 ${faqHtml(ui, c.faq)}
 
       <section class="sec">
@@ -79,6 +92,11 @@ function hubPage(lang) {
   const altLang = lang === 'ar' ? 'en' : 'ar';
   const trail = [[ui.brand, BASE], [ui.features, url]];
   const body = `${head(lang, ui, { trail: [trail[0], [ui.features]], h1: ui.hubH1, lede: ui.hubLede, campaign: 'feature-index', shotFile: 'home', shotAlt: ui.shotAlt.home })}
+
+      <section class="sec">
+        <h2>${esc(ui.hubAboutH)}</h2>
+${ui.hubIntro.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
+      </section>
 
       <section class="sec">
         <h2>${esc(ui.features)}</h2>
