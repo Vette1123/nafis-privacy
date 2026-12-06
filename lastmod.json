@@ -1,7 +1,7 @@
 {
  "404.html": "2026-12-05",
- "delete-account.html": "2026-12-05",
- "delete-data.html": "2026-12-05",
+ "delete-account.html": "2026-12-06",
+ "delete-data.html": "2026-12-06",
  "features/en/gold-news.html": "2026-12-06",
  "features/en/gold-portfolio.html": "2026-12-06",
  "features/en/gold-price-history.html": "2026-12-06",
@@ -32,5 +32,5 @@
  "partials/footer.en.html": "2026-11-23",
  "partials/head.html": "2026-11-19",
  "partials/header.html": "2026-11-19",
- "terms.html": "2026-12-05"
+ "terms.html": "2026-12-06"
 }
