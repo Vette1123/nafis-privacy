@@ -172,12 +172,12 @@
           <h1 class="title">سياسة الخصوصية لتطبيق نفيس</h1>
         <p class="lede">
           نفيس تطبيق لمتابعة أسعار الذهب والفضة والعملات والعملات الرقمية، مع خزنة شخصية
-          لممتلكاتك وتنبيهات أسعار وحاسبة زكاة وأخبار. التطبيق بلا حسابات وبلا خادم خاص بنا،
-          وبياناتك المالية لا تغادر جهازك.
+          لممتلكاتك وتنبيهات أسعار وحاسبة زكاة وأخبار. النسخة المجانية لا تحتاج حسابًا، وبياناتك
+          المالية تبقى على جهازك ما لم تسجّل الدخول إلى نفيس Pro وتفعّل النسخ السحابي أو خزنة مشتركة.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-11-19">١٩ نوفمبر ٢٠٢٦</time></b> · تغطي الإصدار
-          <b>1.18.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.nafis</code>
+          آخر تحديث: <b><time datetime="2026-12-06">٦ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          <b>1.47.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.nafis</code>
         </p>
         </div>
 
@@ -186,9 +186,14 @@
         <div class="glance">
           <h2>باختصار</h2>
           <ul>
-            <li>لا توجد حسابات، ولا إعلانات، ولا بيع بيانات، ولا خادم يملكه نفيس.</li>
+            <li>لا إعلانات ولا بيع بيانات. الحساب اختياري ولنفيس Pro فقط.</li>
             <li>
-              خزنتك وأسعارك المسجّلة وأهدافك وصورك وإعداداتك محفوظة <strong>على جهازك فقط</strong>.
+              خزنتك وأسعارك المسجّلة وأهدافك وصورك وإعداداتك محفوظة <strong>على جهازك فقط</strong>،
+              ما لم تفعّل النسخ السحابي في Pro أو خزنة عائلية مشتركة (القسم ٨).
+            </li>
+            <li>
+              يضيف نفيس Pro تسجيل الدخول عبر Google أو Apple، والنسخ السحابي، والخزنات العائلية
+              المشتركة، وتنبيهات أسعار من الخادم، وكلها على خادم نفيس الخاص على Cloudflare.
             </li>
             <li>
               يستخدم التطبيق قياسات استخدام مجهولة الهوية (PostHog و EAS) لتحسين التطبيق، وهي
@@ -225,23 +230,26 @@
         <h2 id="ar-1">١. من نحن ونطاق السياسة</h2>
         <p>
           نفيس (<code>com.mohamedgado.nafis</code>) تطبيق يطوّره ويشغّله فرد واحد: محمد جادو.
-          تغطي هذه السياسة تطبيق نفيس على أندرويد وأي إصدار مستقبلي على iOS، وتغطي كذلك هذه
-          الصفحة نفسها. الصفحة لا تضع كوكيز ولا تحمّل أي ملف من خادم آخر، عند القراءة على mohamedgado.com تُعدّ الزيارة بلا كوكيز (القسم ٧).
+          تغطي هذه السياسة تطبيقَي نفيس على أندرويد وiOS، وخادم نفيس الذي يتصلان به، وهذه الصفحة
+          نفسها. الصفحة لا تضع كوكيز ولا تحمّل أي ملف من خادم آخر، عند القراءة على mohamedgado.com تُعدّ الزيارة بلا كوكيز (القسم ٧).
         </p>
         <p>
           يمكنك فتح هذه الصفحة في أي وقت من داخل التطبيق: <strong>الإعدادات ← سياسة
           الخصوصية</strong>.
         </p>
         <p>
-          مبدأ التصميم الأساسي: <strong>بلا مفاتيح وبلا خادم</strong>. كل مصادر البيانات عامة
-          ومجانية، ولا يوجد خادم وسيط يملكه نفيس تمرّ منه طلباتك. يعني ذلك أننا لا نستطيع
-          تقنيًا رؤية محفظتك أو أرصدتك، لأنها لا تُرسل إلى أي مكان.
+          النسخة المجانية مبنية <strong>بلا مفاتيح وبلا خادم</strong>: طلبات الأسعار والأخبار
+          والموقع تذهب من هاتفك مباشرة إلى خدمات عامة، ولا يُرسل معها شيء مما تملكه. ويشغّل نفيس
+          أيضًا خادمًا صغيرًا على Cloudflare، لألواح أسعار الذهب المحلية وقائمة الصاغة القريبين
+          (القسمان ٣ و٤) ولميزات حساب نفيس Pro الاختيارية (القسم ٨). ما لم تفعّل النسخ السحابي أو
+          خزنة مشتركة، لا نستطيع رؤية محفظتك أو أرصدتك، لأنها لا تُرسل إلى أي مكان.
         </p>
 
         <h2 id="ar-2">٢. ما يبقى على جهازك</h2>
         <p>
           البيانات التالية تُخزَّن محليًا على جهازك فقط (قاعدة بيانات SQLite، وذاكرة تفضيلات
-          مشفّرة الوصول داخل التطبيق، ومجلد ملفات التطبيق)، ولا تُرفع ولا تُزامَن مع أي خادم:
+          مشفّرة الوصول داخل التطبيق، ومجلد ملفات التطبيق)، ولا تُرفع ولا تُزامَن مع أي خادم ما لم
+          تفعّل النسخ السحابي في Pro أو خزنة مشتركة (القسم ٨):
         </p>
         <ul>
           <li><strong>الخزنة:</strong> القطع والمعادن والعيارات والأوزان وأسعار الشراء والمصنعية والمبيعات المسجّلة.</li>
@@ -252,8 +260,8 @@
           <li><strong>صور القطع:</strong> الصور التي تضيفها لقطع الخزنة تُنسخ إلى مجلد التطبيق على جهازك.</li>
         </ul>
         <p>
-          لا يوجد تسجيل دخول، ولا مزامنة سحابية، ولا نسخة احتياطية تلقائية لدينا. أنت المالك
-          الوحيد لهذه البيانات.
+          من دون تسجيل الدخول إلى نفيس Pro لا توجد مزامنة سحابية ولا نسخة احتياطية لدينا، وأنت
+          المالك الوحيد لهذه البيانات.
         </p>
 
         <h2 id="ar-3">٣. ما يغادر جهازك</h2>
@@ -285,9 +293,19 @@
                 <td>رمز العملة الأساسية</td>
               </tr>
               <tr>
-                <td><code>api.coingecko.com</code></td>
+                <td><code>latest.currency-api.pages.dev</code></td>
+                <td>أسعار صرف العملات (مصدر ثانٍ)</td>
+                <td>رمز العملة الأساسية</td>
+              </tr>
+              <tr>
+                <td><code>forex-data-feed.swissquote.com</code></td>
+                <td>أسعار المعادن والعملات اللحظية</td>
+                <td>رمز الأداة</td>
+              </tr>
+              <tr>
+                <td><code>api.coingecko.com</code> و <code>api.binance.com</code></td>
                 <td>أسعار العملات الرقمية</td>
-                <td>معرّفات العملات المطلوبة</td>
+                <td>معرّفات العملات أو أزواج التداول المطلوبة</td>
               </tr>
               <tr>
                 <td><code>query1.finance.yahoo.com</code></td>
@@ -298,6 +316,19 @@
                 <td><code>egrates.com</code> و <code>banklive.net</code></td>
                 <td>أسعار البنوك المحلية للعملات</td>
                 <td>رمز العملة</td>
+              </tr>
+              <tr>
+                <td><code>market.isagha.com</code> و <code>gold-price-today.com</code></td>
+                <td>ألواح أسعار الذهب والفضة لدى الصاغة</td>
+                <td>طلب الصفحة فقط</td>
+              </tr>
+              <tr>
+                <td><code>nafis-api.boogado.workers.dev</code> (خادم نفيس على Cloudflare)</td>
+                <td>ألواح الذهب والبنوك المحلية، والصاغة القريبون، وميزات نفيس Pro في القسم ٨</td>
+                <td>
+                  رمز الدولة للألواح؛ وإحداثيات تقريبية ونطاق بحث للصاغة القريبين بلا أي هوية؛
+                  ولميزات Pro فقط: جلسة الدخول والبيانات المذكورة في القسم ٨
+                </td>
               </tr>
               <tr>
                 <td><code>api.bigdatacloud.net</code></td>
@@ -317,7 +348,8 @@
               <tr>
                 <td>
                   <code>skynewsarabia.com</code>، <code>arabic.rt.com</code>،
-                  <code>youm7.com</code>، <code>dailynewsegypt.com</code>
+                  <code>youm7.com</code>، <code>dailynewsegypt.com</code>،
+                  <code>investing.com</code>، <code>hapijournal.com</code>
                 </td>
                 <td>خلاصات أخبار مختارة</td>
                 <td>طلب الخلاصة فقط</td>
@@ -338,7 +370,20 @@
                 <td>إصدار التطبيق ونوع الجهاز ونظام التشغيل وأزمنة التشغيل</td>
               </tr>
               <tr>
-                <td><code>play.google.com</code></td>
+                <td><code>api.revenuecat.com</code></td>
+                <td>مشتريات نفيس Pro وحالة الاشتراك</td>
+                <td>
+                  معرّف شراء عشوائي، أو معرّف حسابك بعد تسجيل الدخول، وإيصال المتجر. بيانات البطاقة
+                  تبقى لدى Google Play أو Apple
+                </td>
+              </tr>
+              <tr>
+                <td>تسجيل الدخول عبر Google وعبر Apple</td>
+                <td>تسجيل دخول اختياري لنفيس Pro</td>
+                <td>تتولاه Google أو Apple، وتمرّران لنا اسمك وبريدك ومعرّف حسابك</td>
+              </tr>
+              <tr>
+                <td><code>play.google.com</code> و <code>apps.apple.com</code></td>
                 <td>فتح صفحة المتجر أو نافذة التقييم</td>
                 <td>لا شيء سوى فتح الرابط بطلب منك</td>
               </tr>
@@ -358,8 +403,14 @@
           يستخدم نفيس إحداثياتك مرة واحدة لتحديد دولتك، ثم يرسلها إلى BigDataCloud لتحويلها
           إلى اسم دولة ومدينة، ليختار العملة وعيارات الذهب وأسعار الصاغة المناسبة لك.
         </p>
+        <p>
+          وإن فتحت قائمة الصاغة القريبين، يرسل التطبيق أيضًا إحداثياتك التقريبية ونطاق البحث إلى
+          خادم نفيس، الذي يسأل TomTom وFoursquare وGeoapify عن محلات الذهب والصرافة حول تلك
+          النقطة. لا يحمل الطلب أي حساب أو هوية، ويحفظ الخادم قائمة المحلات لمنطقة عرضها نحو
+          كيلومتر واحد، لا موقعك أنت.
+        </p>
         <ul>
-          <li>الإحداثيات لا تُخزَّن على خوادمنا، ببساطة لأنه لا توجد خوادم لنا.</li>
+          <li>إحداثياتك لا تُخزَّن على خادمنا ولا تُربط بأي حساب.</li>
           <li>لا تُربط الإحداثيات بأي هوية ولا تُستخدم للإعلانات.</li>
           <li>ما يُحفظ على جهازك هو اسم الدولة والمدينة والعملة المختارة فقط.</li>
           <li>لا يوجد تتبّع للموقع في الخلفية ولا تسجيل لمسارك.</li>
@@ -377,9 +428,15 @@
         <h2 id="ar-6">٦. الإشعارات والتنبيهات</h2>
         <p>
           كل التنبيهات (حدود الأسعار، تنبيهات الحركة، الملخّص اليومي، الملخّص الأسبوعي،
-          تنبيهات الخزنة) تُحسب وتُطلق <strong>على جهازك</strong> عبر إشعارات محلية. لا يوجد
-          إشعار دفع من خادم، ولا يُرسل رمز جهاز (push token) إلى أي طرف. تتم مقارنة الأسعار
-          محليًا بعد كل تحديث ناجح، وكذلك عبر مهمة خلفية دورية.
+          تنبيهات الخزنة) تُحسب وتُطلق <strong>على جهازك</strong> عبر إشعارات محلية. تتم مقارنة
+          الأسعار محليًا بعد كل تحديث ناجح، وكذلك عبر مهمة خلفية دورية.
+        </p>
+        <p>
+          ويمكن لمشتركي نفيس Pro تفعيل تنبيهات الخادم. عندها يرسل التطبيق رمز الإشعارات الخاص
+          بجهازك (push token) وحدود الأسعار التي ضبطتها إلى خادم نفيس، الذي يفحص الأسعار كل ١٥
+          دقيقة ويرسل التنبيه المطابق عبر خدمة إشعارات Expo (ومنها إلى Google أو Apple). ينتهي
+          التسجيل بعد ٣٠ يومًا ما لم يجدّده التطبيق، ويُحذف عند إيقاف التنبيهات أو حذف حسابك. من
+          دون تنبيهات الخادم لا يُرسل رمز الإشعارات إلى أي طرف.
         </p>
 
         <h2 id="ar-7">٧. قياسات الاستخدام وتقارير الأعطال</h2>
@@ -437,6 +494,38 @@
           <strong>حساب Google الخاص بك</strong> ضمن نسخة الجهاز، ولا نملك وصولًا إليها. يمكنك
           إيقاف ذلك أو حذف النسخة من إعدادات النظام أو من تطبيق Google One.
         </p>
+        <h3>نفيس Pro: الحساب والنسخ السحابي والخزنات المشتركة</h3>
+        <p>
+          هذه الميزات اختيارية وتحتاج اشتراك نفيس Pro وتسجيل الدخول. من دونها لا ينطبق عليك شيء
+          من هذا الجزء.
+        </p>
+        <ul>
+          <li>
+            <strong>الحساب:</strong> تسجّل الدخول عبر Google أو Apple، ولا توجد كلمة مرور. يحفظ خادم
+            نفيس اسمك وبريدك ومعرّف حسابك لدى المزوّد وجلسات الدخول.
+          </li>
+          <li>
+            <strong>النسخ السحابي:</strong> عند تفعيله يرفع التطبيق النسخة الاحتياطية الكاملة نفسها
+            التي يمكنك تصديرها (الخزنة والأهداف والتنبيهات والمبيعات والإعدادات) إلى خادم نفيس،
+            نسخة واحدة لكل حساب تُستبدل عند كل رفع، لتستعيدها على هاتف جديد.
+          </li>
+          <li>
+            <strong>الخزنات العائلية المشتركة:</strong> الخزنة التي تشاركها تُحفظ على الخادم كمستند
+            مستقل، ويستطيع كل من تدعوه قراءتها وتعديلها حتى يغادرها أو تحذفها أنت.
+          </li>
+          <li>
+            <strong>الدعوات:</strong> يُحفظ رمز دعوتك والحسابات التي استخدمته لمنح مكافأة الدعوة.
+          </li>
+          <li>
+            <strong>المشتريات:</strong> تسجّل RevenueCat اشتراكك مقابل معرّف حسابك، وتتولى Google
+            Play أو Apple عملية الدفع.
+          </li>
+        </ul>
+        <p>
+          تُحفظ هذه البيانات على Cloudflare (D1) مشفّرة أثناء التخزين، ولا تُنقل إلا عبر HTTPS.
+          وهي ليست مشفّرة من طرف إلى طرف، لذلك يستطيع الخادم تقنيًا قراءتها. نحن لا نقرؤها ولا
+          نبيعها ولا نستخدمها إلا لإعادتها إلى أجهزتك وإلى من تشاركهم خزنة.
+        </p>
 
         <h2 id="ar-9">٩. التحديثات</h2>
         <p>
@@ -459,9 +548,14 @@
             </thead>
             <tbody>
               <tr>
-                <td>الموقع (تقريبي ودقيق)</td>
+                <td>الموقع التقريبي</td>
                 <td>يطلب منك</td>
-                <td>تحديد الدولة لاختيار العملة والأسعار المحلية</td>
+                <td>تحديد الدولة لاختيار العملة والأسعار المحلية، وإيجاد الصاغة القريبين</td>
+              </tr>
+              <tr>
+                <td>البصمة أو الوجه</td>
+                <td>يطلب منك</td>
+                <td>فتح التطبيق عند تفعيل قفل التطبيق، والتحقق يتم على الجهاز</td>
               </tr>
               <tr>
                 <td>الكاميرا</td>
@@ -514,16 +608,18 @@
         <div class="note">
           <p>
             هذه هي القائمة الكاملة. لا يطلب نفيس الميكروفون، ولا الرسم فوق التطبيقات الأخرى،
-            ولا البصمة، ولا جهات الاتصال، ولا قائمة تطبيقاتك، ولا الموقع في الخلفية. الإصدارات
-            حتى 1.18.0 كانت تُعلن أذونات الميكروفون والرسم فوق التطبيقات والبصمة لأنها دخلت مع
-            مكتبات، ولم يستخدمها التطبيق أبدًا؛ وقد أُزيلت اعتبارًا من الإصدار التالي.
+            ولا الموقع الدقيق، ولا جهات الاتصال، ولا قائمة تطبيقاتك، ولا الموقع في الخلفية.
+            الإصدارات حتى 1.18.0 كانت تُعلن أذونات الميكروفون والرسم فوق التطبيقات لأنها دخلت مع
+            مكتبات، ولم يستخدمها التطبيق أبدًا، وقد أُزيلت. وعلى الآيفون يطلب نفيس الموقع أثناء
+            الاستخدام والكاميرا والصور والإشعارات وFace ID للأسباب نفسها.
           </p>
         </div>
 
         <h2 id="ar-11">١١. تأمين البيانات</h2>
         <p>
-          ما لا يُجمع لا يمكن أن يُسرَّب. هذا هو الإجراء الأمني الأول في نفيس: لا خادم، ولا
-          حساب، ولا كلمة مرور، ولا قاعدة بيانات مركزية فيها بيانات مستخدمين يمكن اختراقها.
+          ما لا يُجمع لا يمكن أن يُسرَّب. هذا هو الإجراء الأمني الأول في نفيس: النسخة المجانية لا
+          ترسل شيئًا مما تملكه إلى أي خادم. وحسابات نفيس Pro تستخدم تسجيل الدخول عبر Google أو
+          Apple، فلا توجد كلمة مرور تُسرق، والبيانات السحابية مشفّرة أثناء التخزين على Cloudflare.
           إضافة إلى ذلك:
         </p>
         <ul>
@@ -536,8 +632,8 @@
             يعزله نظام أندرويد عن بقية التطبيقات، ولا تُكتب في مجلدات عامة يقرأها غيرك.
           </li>
           <li>
-            لا يحتوي التطبيق على مفاتيح أو أسرار، لأن كل المصادر عامة ومجانية. لا يوجد ما
-            يُسرق من داخل الحزمة.
+            لا يحتوي التطبيق على مفاتيح سرية. المفتاح الوحيد بداخله هو مفتاح الشراء من RevenueCat،
+            وهو مصمَّم ليكون عامًا.
           </li>
           <li>
             النسخة الاحتياطية التي تصدّرها أنت غير مشفّرة عمدًا لتبقى قابلة للقراءة والاستعادة،
@@ -549,7 +645,8 @@
           </li>
         </ul>
         <p>
-          لا يمكن لأي شخص، بمن فيهم المطوّر، الاطلاع على محتوى خزنتك عن بُعد. إن وجدت ثغرة
+          ما لم تفعّل النسخ السحابي أو خزنة مشتركة، لا يمكن لأي شخص، بمن فيهم المطوّر، الاطلاع على
+          محتوى خزنتك عن بُعد. إن وجدت ثغرة
           أمنية، راسلنا على البريد في القسم ١٧ قبل نشرها.
         </p>
 
@@ -566,6 +663,12 @@
           </li>
           <li>
             <strong>نسخك الاحتياطية:</strong> تحت سيطرتك أنت، لأنك من اختار مكان حفظها.
+          </li>
+          <li>
+            <strong>حساب نفيس Pro وبياناته السحابية:</strong> تبقى ما دام الحساب موجودًا. حذف حسابك
+            (الإعدادات ← الحساب) يمحو أولًا نسختك السحابية، والخزنات المشتركة التي تملكها، وعضويتك في
+            غيرها، وتسجيل تنبيهاتك، وبيانات الدعوات، ثم الحساب نفسه، ويطلب من PostHog وRevenueCat محو
+            أي بيانات محفوظة بمعرّف حسابك.
           </li>
         </ul>
         <p>
@@ -584,7 +687,8 @@
           <li>لا نبيع بياناتك ولا نشاركها لأغراض إعلانية أو تسويقية، ولا نستخدمها لبناء ملف إعلاني.</li>
           <li>
             الأساس القانوني لقياسات الاستخدام هو <em>المصلحة المشروعة</em> في تشغيل التطبيق
-            وتحسينه وإصلاح أعطاله، وهي مجهولة الهوية.
+            وتحسينه وإصلاح أعطاله، وهي مجهولة الهوية. أما بيانات حساب نفيس Pro فأساسها الاشتراك
+            الذي اخترته.
           </li>
           <li>لممارسة أي حق أو لطلب الحذف، راسلنا على البريد في القسم ١٧.</li>
         </ul>
@@ -620,7 +724,15 @@
             >
           </li>
           <li><a href="https://jina.ai/legal/#privacy-policy" rel="noopener">Jina AI Reader</a></li>
-          <li><a href="https://policies.google.com/privacy" rel="noopener">Google Play</a></li>
+          <li><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare (خادم نفيس)</a></li>
+          <li><a href="https://www.revenuecat.com/privacy/" rel="noopener">RevenueCat</a></li>
+          <li><a href="https://www.tomtom.com/privacy/" rel="noopener">TomTom</a></li>
+          <li><a href="https://foursquare.com/legal/privacy/" rel="noopener">Foursquare</a></li>
+          <li><a href="https://www.geoapify.com/privacy-policy/" rel="noopener">Geoapify</a></li>
+          <li><a href="https://www.binance.com/en/privacy" rel="noopener">Binance</a></li>
+          <li><a href="https://www.swissquote.com/en/legal/privacy" rel="noopener">Swissquote</a></li>
+          <li><a href="https://policies.google.com/privacy" rel="noopener">Google (Play وتسجيل الدخول)</a></li>
+          <li><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple (App Store وتسجيل الدخول)</a></li>
         </ul>
 
         <h2 id="ar-16">١٦. تعديلات السياسة</h2>
@@ -660,12 +772,13 @@
           <h2 class="title">Privacy Policy for Nafis</h2>
         <p class="lede">
           Nafis tracks prices for gold, silver, currencies and crypto, and adds a personal
-          holdings vault, price alerts, a zakat calculator and news. It has no accounts and no
-          server of ours. Your financial data never leaves your device.
+          holdings vault, price alerts, a zakat calculator and news. The free app needs no account,
+          and your financial data stays on your device unless you sign in to Nafis Pro and turn on
+          cloud backup or a shared vault.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-11-19">19 November 2026</time></b> · Covers app
-          version <b>1.18.0</b> and later · Package <code>com.mohamedgado.nafis</code>
+          Last updated: <b><time datetime="2026-12-06">6 December 2026</time></b> · Covers app
+          version <b>1.47.0</b> and later · Package <code>com.mohamedgado.nafis</code>
         </p>
         </div>
 
@@ -674,10 +787,15 @@
         <div class="glance">
           <h2>At a glance</h2>
           <ul>
-            <li>No accounts, no ads, no data selling, no server owned by Nafis.</li>
+            <li>No ads and no data selling. An account is optional and only for Nafis Pro.</li>
             <li>
               Your vault, price history, goals, photos and settings stay
-              <strong>on your device only</strong>.
+              <strong>on your device only</strong>, unless you turn on Pro cloud backup or a shared
+              family vault (section 8).
+            </li>
+            <li>
+              Nafis Pro adds Google or Apple sign-in, cloud backup, shared family vaults and server
+              price alerts, run on Nafis's own server on Cloudflare.
             </li>
             <li>
               Anonymous usage analytics (PostHog and EAS) help improve the app and
@@ -714,8 +832,8 @@
         <h2 id="en-1">1. Who we are and what this covers</h2>
         <p>
           Nafis (<code>com.mohamedgado.nafis</code>) is built and operated by one person, Mohamed
-          Gado. This policy covers the Nafis Android app, any future iOS release, and this page
-          itself. The page sets no cookies and loads nothing from another host; read on
+          Gado. This policy covers the Nafis apps for Android and iOS, the Nafis server they talk
+          to, and this page itself. The page sets no cookies and loads nothing from another host; read on
           mohamedgado.com, the visit is counted without cookies (section 7).
         </p>
         <p>
@@ -723,16 +841,19 @@
           <strong>Settings, then Privacy Policy</strong>.
         </p>
         <p>
-          The core design principle is <strong>keyless and serverless</strong>. Every data source
-          is a free public API, and there is no Nafis backend that your requests pass through. As
-          a direct consequence, we cannot see your portfolio or balances, because they are never
-          transmitted anywhere.
+          The free app is built <strong>keyless and serverless</strong>: prices, news and location
+          lookups go straight from your phone to public services, and nothing you own is sent with
+          them. Nafis also runs one small server on Cloudflare, for the local gold boards and the
+          nearby jewellers list (sections 3 and 4) and for the optional Nafis Pro account features
+          (section 8). Unless you turn on Pro cloud backup or a shared vault, we cannot see your
+          portfolio or balances, because they are never transmitted anywhere.
         </p>
 
         <h2 id="en-2">2. What stays on your device</h2>
         <p>
           The following is stored locally only (a SQLite database, an app-private preferences
-          store, and the app's own file directory). None of it is uploaded or synced:
+          store, and the app's own file directory). None of it is uploaded or synced unless you turn
+          on Pro cloud backup or a shared vault (section 8):
         </p>
         <ul>
           <li>
@@ -757,8 +878,8 @@
           </li>
         </ul>
         <p>
-          There is no sign-in, no cloud sync and no automatic backup on our side. You are the only
-          holder of this data.
+          Without Nafis Pro sign-in there is no cloud sync and no backup on our side, and you are the
+          only holder of this data.
         </p>
 
         <h2 id="en-3">3. What leaves your device</h2>
@@ -791,9 +912,19 @@
                 <td>Base currency code</td>
               </tr>
               <tr>
-                <td><code>api.coingecko.com</code></td>
+                <td><code>latest.currency-api.pages.dev</code></td>
+                <td>Currency exchange rates (second source)</td>
+                <td>Base currency code</td>
+              </tr>
+              <tr>
+                <td><code>forex-data-feed.swissquote.com</code></td>
+                <td>Live metal and currency quotes</td>
+                <td>Instrument symbol</td>
+              </tr>
+              <tr>
+                <td><code>api.coingecko.com</code> and <code>api.binance.com</code></td>
                 <td>Cryptocurrency prices</td>
-                <td>Requested coin ids</td>
+                <td>Requested coin ids or trading pairs</td>
               </tr>
               <tr>
                 <td><code>query1.finance.yahoo.com</code></td>
@@ -804,6 +935,23 @@
                 <td><code>egrates.com</code> and <code>banklive.net</code></td>
                 <td>Local bank buy and sell rates</td>
                 <td>Currency code</td>
+              </tr>
+              <tr>
+                <td><code>market.isagha.com</code> and <code>gold-price-today.com</code></td>
+                <td>Local jeweller gold and silver boards</td>
+                <td>The page request only</td>
+              </tr>
+              <tr>
+                <td><code>nafis-api.boogado.workers.dev</code> (Nafis server, Cloudflare)</td>
+                <td>
+                  Local gold and bank boards, nearby jewellers, and the Nafis Pro features in
+                  section 8
+                </td>
+                <td>
+                  A country code for boards; approximate coordinates and a search radius for
+                  nearby jewellers, with no identity; for Pro features only, your session and the
+                  data in section 8
+                </td>
               </tr>
               <tr>
                 <td><code>api.bigdatacloud.net</code></td>
@@ -823,7 +971,8 @@
               <tr>
                 <td>
                   <code>skynewsarabia.com</code>, <code>arabic.rt.com</code>,
-                  <code>youm7.com</code>, <code>dailynewsegypt.com</code>
+                  <code>youm7.com</code>, <code>dailynewsegypt.com</code>,
+                  <code>investing.com</code>, <code>hapijournal.com</code>
                 </td>
                 <td>Curated publisher feeds</td>
                 <td>The feed request only</td>
@@ -844,7 +993,20 @@
                 <td>App version, device model, OS, launch and navigation timings</td>
               </tr>
               <tr>
-                <td><code>play.google.com</code></td>
+                <td><code>api.revenuecat.com</code></td>
+                <td>Nafis Pro purchases and subscription status</td>
+                <td>
+                  A random purchase id, or your account id once you sign in, and the store receipt.
+                  Card details stay with Google Play or Apple
+                </td>
+              </tr>
+              <tr>
+                <td>Google Sign-In and Sign in with Apple</td>
+                <td>Optional Nafis Pro sign-in</td>
+                <td>Handled by Google or Apple, who pass us your name, email and account id</td>
+              </tr>
+              <tr>
+                <td><code>play.google.com</code> and <code>apps.apple.com</code></td>
                 <td>Opening the store listing or the review prompt</td>
                 <td>Nothing beyond the link you chose to open</td>
               </tr>
@@ -865,8 +1027,15 @@
           BigDataCloud to resolve a country and city name, so it can pick the right currency,
           karat set and local retail prices.
         </p>
+        <p>
+          If you open the nearby jewellers list, the app also sends your approximate coordinates
+          and the search radius to the Nafis server, which asks TomTom, Foursquare and Geoapify
+          for jewellers and exchange shops around that point. The request carries no account or
+          identity, and the server keeps the shop list for an area about 1 km across, not your
+          position.
+        </p>
         <ul>
-          <li>Coordinates are not stored on our servers, simply because we run none.</li>
+          <li>Your coordinates are not stored on our server or linked to an account.</li>
           <li>They are not linked to any identity and are never used for advertising.</li>
           <li>What is saved on your device is the resulting country, city and currency.</li>
           <li>There is no background location tracking and no location history.</li>
@@ -885,9 +1054,16 @@
         <p>
           Every alert (price targets, move alerts, the daily digest, the weekly recap, vault
           alerts) is evaluated and delivered <strong>on your device</strong> as a local
-          notification. There are no remote push notifications and no device push token is sent to
-          anyone. Prices are compared locally after each successful refresh and in a periodic
+          notification. Prices are compared locally after each successful refresh and in a periodic
           background task.
+        </p>
+        <p>
+          Nafis Pro subscribers can also turn on server alerts. The app then sends this device's
+          push token and your target-price rules to the Nafis server, which checks prices every 15
+          minutes and sends a matching alert through Expo's push service (and from there Google's
+          or Apple's). The registration expires after 30 days unless the app renews it, and turning
+          the alerts off or deleting your account removes it. Without server alerts, no push token
+          is sent to anyone.
         </p>
 
         <h2 id="en-7">7. Analytics and crash reporting</h2>
@@ -948,6 +1124,42 @@
           device backup, which we cannot access. You can turn that off, or delete the backup, from
           system settings or the Google One app.
         </p>
+        <h3>Nafis Pro: account, cloud backup and shared vaults</h3>
+        <p>
+          These features are optional and need a Nafis Pro subscription and a sign-in. Without
+          them, nothing in this part applies to you.
+        </p>
+        <ul>
+          <li>
+            <strong>Account:</strong> you sign in with Google or Apple. There is no password. The
+            Nafis server stores your name, email, the provider's account id and your sign-in
+            sessions.
+          </li>
+          <li>
+            <strong>Cloud backup:</strong> when it is on, the app uploads the same full backup you
+            can export (vault, goals, alerts, sales and settings) to the Nafis server, one copy per
+            account, replaced on each upload, so a new phone can restore it.
+          </li>
+          <li>
+            <strong>Shared family vaults:</strong> a vault you share is stored on the server as its
+            own document. Everyone you invite can read and edit it until they leave or you delete
+            it.
+          </li>
+          <li>
+            <strong>Invites:</strong> your invite code and the accounts that redeemed it are stored
+            to grant the referral reward.
+          </li>
+          <li>
+            <strong>Purchases:</strong> RevenueCat records your subscription against your account
+            id, and Google Play or Apple handle the payment.
+          </li>
+        </ul>
+        <p>
+          This data is stored on Cloudflare (D1), encrypted at rest and sent only over HTTPS. It is
+          not end-to-end encrypted, so the server could technically read it. We do not read it,
+          sell it or use it for anything except returning it to your devices and the people you
+          share a vault with.
+        </p>
 
         <h2 id="en-9">9. App updates</h2>
         <p>
@@ -969,9 +1181,14 @@
             </thead>
             <tbody>
               <tr>
-                <td>Location (coarse and fine)</td>
+                <td>Approximate location</td>
                 <td>You are asked</td>
-                <td>Detect your country to pick currency and local prices</td>
+                <td>Detect your country to pick currency and local prices, and find nearby jewellers</td>
+              </tr>
+              <tr>
+                <td>Biometrics (fingerprint or face)</td>
+                <td>You are asked</td>
+                <td>Unlock the app when you turn on App Lock. The check runs on the device</td>
               </tr>
               <tr>
                 <td>Camera</td>
@@ -1024,18 +1241,19 @@
         <div class="note">
           <p>
             That is the complete list. Nafis does not request the microphone, drawing over other
-            apps, biometrics, contacts, your installed app list, or background location. Builds up
-            to 1.18.0 did declare microphone, overlay and biometric permissions that arrived with
-            libraries. The app never used them, and they are removed from the next release
-            onward.
+            apps, precise location, contacts, your installed app list, or background location.
+            Builds up to 1.18.0 declared microphone and overlay permissions that arrived with
+            libraries. The app never used them, and they are removed. On iPhone, Nafis asks for
+            location while in use, camera, photos, notifications and Face ID, for the same reasons.
           </p>
         </div>
 
         <h2 id="en-11">11. How we secure data</h2>
         <p>
-          Data that is never collected cannot leak. That is the first security measure in Nafis:
-          no server, no account, no password, and no central user database to breach. Beyond
-          that:
+          Data that is never collected cannot leak. That is the first security measure in Nafis: the
+          free app sends nothing you own to any server. Nafis Pro accounts use Google or Apple
+          sign-in, so there is no password to steal, and cloud data is encrypted at rest on
+          Cloudflare. Beyond that:
         </p>
         <ul>
           <li>
@@ -1047,8 +1265,8 @@
             isolates from other apps. Nothing is written to a shared or world-readable folder.
           </li>
           <li>
-            The app ships no API keys or secrets, because every source is a free public API.
-            There is nothing inside the package worth extracting.
+            The app ships no secret keys. The only key inside it is RevenueCat's purchase key,
+            which is designed to be public.
           </li>
           <li>
             A backup you export is deliberately unencrypted so it stays readable and
@@ -1060,8 +1278,8 @@
           </li>
         </ul>
         <p>
-          Nobody, including the developer, can inspect your vault remotely. If you find a
-          security issue, please email us (section 17) before disclosing it.
+          Without cloud backup or a shared vault, nobody, including the developer, can see your
+          vault remotely. If you find a security issue, please email us (section 17) before disclosing it.
         </p>
 
         <h2 id="en-12">12. Retention and deletion</h2>
@@ -1078,6 +1296,13 @@
           </li>
           <li>
             <strong>Your backups:</strong> under your control, since you chose where to store them.
+          </li>
+          <li>
+            <strong>Nafis Pro account and cloud data:</strong> kept while the account exists.
+            Deleting your account (Settings, then Account) removes your cloud backup, the shared
+            vaults you own, your membership in others, your alert registration and invite data
+            first, then the account itself, and asks PostHog and RevenueCat to erase anything held
+            under your account id.
           </li>
         </ul>
         <p>
@@ -1099,7 +1324,8 @@
           </li>
           <li>
             The legal basis for usage analytics is <em>legitimate interest</em> in operating,
-            improving and debugging the app, and the data is anonymous.
+            improving and debugging the app, and the data is anonymous. For Nafis Pro account data, the
+            basis is the subscription you chose.
           </li>
           <li>To exercise any right or request deletion, email us (section 17).</li>
         </ul>
@@ -1136,7 +1362,15 @@
             >
           </li>
           <li><a href="https://jina.ai/legal/#privacy-policy" rel="noopener">Jina AI Reader</a></li>
-          <li><a href="https://policies.google.com/privacy" rel="noopener">Google Play</a></li>
+          <li><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare (Nafis server)</a></li>
+          <li><a href="https://www.revenuecat.com/privacy/" rel="noopener">RevenueCat</a></li>
+          <li><a href="https://www.tomtom.com/privacy/" rel="noopener">TomTom</a></li>
+          <li><a href="https://foursquare.com/legal/privacy/" rel="noopener">Foursquare</a></li>
+          <li><a href="https://www.geoapify.com/privacy-policy/" rel="noopener">Geoapify</a></li>
+          <li><a href="https://www.binance.com/en/privacy" rel="noopener">Binance</a></li>
+          <li><a href="https://www.swissquote.com/en/legal/privacy" rel="noopener">Swissquote</a></li>
+          <li><a href="https://policies.google.com/privacy" rel="noopener">Google (Play and Sign-In)</a></li>
+          <li><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple (App Store and Sign in with Apple)</a></li>
         </ul>
 
         <h2 id="en-16">16. Changes to this policy</h2>

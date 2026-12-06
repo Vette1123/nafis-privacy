@@ -25,3 +25,4 @@
 | 2026-12-01 | [The Person entity carries no gaming handle](2026-12-01-one-person-entity.md) | Pages that share an @id are one entity: their sameAs lists add up. |
 | 2026-12-05 | [Design detector pass](2026-12-05-design-detector-pass.md) | The reading-column cap lives in every grid that holds .prose; fix the partial and rebuild |
 | 2026-12-06 | [Feature pages: depth for "Crawled, not indexed"](2026-12-06-feature-pages-depth.md) | Count words inside `<main>`; UI names in how-to copy come from the app's i18n strings |
+| 2026-12-06 | [Policy caught up with Pro](2026-12-06-policy-pro-account.md) | Sign-in, cloud backup, shared vaults, server alerts and biometrics disclosed in both languages; "no accounts" is pinned out by a test. |
