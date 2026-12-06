@@ -181,6 +181,7 @@
           اختياري، ومتاح فقط لمشتركي <b>نفيس Pro</b> عبر تسجيل الدخول بجوجل أو Apple. مستخدم النسخة
           المجانية لا يسجّل دخول أصلًا، ولا يوجد له أي حساب أو بيانات على خوادمنا.
         </p>
+        <p class="meta">آخر تحديث: <b><time datetime="2026-12-06">٦ ديسمبر ٢٠٢٦</time></b></p>
         </div>
 
         <div class="prose">
@@ -190,8 +191,10 @@
           <ul>
             <li>الحساب لمشتركي نفيس Pro فقط. المستخدم المجاني لا يسجّل دخول ولا نحتفظ له بشيء.</li>
             <li>
-              الحساب يحفظ بريدك الإلكتروني من جوجل/Apple، ونسخة من محفظتك وإعداداتك وأهدافك
-              وتنبيهاتك — مشفّرة أثناء النقل — لمزامنتها بين أجهزتك. لا شيء غير ذلك.
+              الحساب يحفظ اسمك وبريدك الإلكتروني من جوجل/Apple وجلسات الدخول. وإن فعّلتها، يحفظ أيضًا
+              نسخة سحابية من خزنتك وإعداداتك وأهدافك وتنبيهاتك، والخزنات المشتركة التي تنشئها أو
+              تنضم إليها، وتسجيل تنبيهات الخادم، ورمز دعوتك. كلها مشفّرة أثناء التخزين والنقل. لا شيء
+              غير ذلك.
             </li>
             <li>احذفه من داخل التطبيق أو بالبريد. الحذف يكتمل خلال <b>٧ أيام</b>.</li>
           </ul>
@@ -242,14 +245,24 @@
             </thead>
             <tbody>
               <tr>
-                <td>بريدك الإلكتروني من تسجيل الدخول (جوجل/Apple)</td>
+                <td>اسمك وبريدك الإلكتروني وجلسات الدخول (جوجل/Apple)</td>
                 <td>خادم نفيس</td>
                 <td>يُحذف فورًا من داخل التطبيق، أو خلال ٧ أيام إن طلبته بالبريد</td>
               </tr>
               <tr>
                 <td>
-                  نسخة محفظتك وإعداداتك وأهدافك وتنبيهاتك — للمزامنة، مشفّرة أثناء النقل
+                  النسخة السحابية من خزنتك وإعداداتك وأهدافك وتنبيهاتك — مشفّرة أثناء التخزين والنقل
                 </td>
+                <td>خادم نفيس</td>
+                <td>تُحذف مع الحساب، بنفس التوقيت أعلاه</td>
+              </tr>
+              <tr>
+                <td>الخزنات العائلية المشتركة التي تملكها، وعضويتك في غيرها</td>
+                <td>خادم نفيس</td>
+                <td>الخزنات التي تملكها تُحذف لدى جميع الأعضاء، وتُزال عضويتك من غيرها</td>
+              </tr>
+              <tr>
+                <td>تسجيل تنبيهات الخادم (رمز الإشعارات وحدود الأسعار) وبيانات الدعوات</td>
                 <td>خادم نفيس</td>
                 <td>تُحذف مع الحساب، بنفس التوقيت أعلاه</td>
               </tr>
@@ -317,6 +330,7 @@
           <b>Nafis Pro</b> subscribers, signed in with Google or Apple. A free-tier user never
           signs in and has no account or data on our servers.
         </p>
+        <p class="meta">Last updated: <b><time datetime="2026-12-06">6 December 2026</time></b></p>
         </div>
 
         <div class="prose">
@@ -326,9 +340,10 @@
           <ul>
             <li>The account is for Nafis Pro subscribers only. A free user never signs in and we hold nothing for them.</li>
             <li>
-              The account stores your email from Google/Apple, plus a copy of your vault, settings,
-              goals and alerts — encrypted in transit — for syncing across your devices. Nothing
-              else.
+              The account stores your name and email from Google/Apple and your sign-in sessions. If
+              you turn them on, it also keeps a cloud copy of your vault, settings, goals and alerts,
+              the shared vaults you create or join, your server-alert registration and your invite
+              code. All of it is encrypted at rest and in transit. Nothing else.
             </li>
             <li>Delete it in the app or by email. Deletion completes within <b>7 days</b>.</li>
           </ul>
@@ -380,12 +395,22 @@
             </thead>
             <tbody>
               <tr>
-                <td>Your signed-in email (Google/Apple)</td>
+                <td>Your name, email and sign-in sessions (Google/Apple)</td>
                 <td>Nafis server</td>
                 <td>Deleted immediately in the app, or within 7 days by email request</td>
               </tr>
               <tr>
-                <td>Your synced vault, settings, goals and alerts — encrypted in transit</td>
+                <td>Your cloud backup of vault, settings, goals and alerts — encrypted at rest and in transit</td>
+                <td>Nafis server</td>
+                <td>Deleted with the account, same timing as above</td>
+              </tr>
+              <tr>
+                <td>Shared family vaults you own, and your membership in others</td>
+                <td>Nafis server</td>
+                <td>Vaults you own are deleted for every member; you are removed from the rest</td>
+              </tr>
+              <tr>
+                <td>Server-alert registration (push token and price rules) and invite data</td>
                 <td>Nafis server</td>
                 <td>Deleted with the account, same timing as above</td>
               </tr>
