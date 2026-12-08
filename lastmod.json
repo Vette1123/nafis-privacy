@@ -1,5 +1,5 @@
 {
- "404.html": "2026-12-05",
+ "404.html": "2026-11-06",
  "delete-account.html": "2026-12-06",
  "delete-data.html": "2026-12-06",
  "features/en/gold-news.html": "2026-12-06",
@@ -24,13 +24,13 @@
  "features/silver-platinum-crypto.html": "2026-12-06",
  "features/street-dollar.html": "2026-12-06",
  "features/zakat-calculator.html": "2026-12-06",
- "go-ar.html": "2026-12-05",
- "go.html": "2026-12-05",
+ "go-ar.html": "2026-11-06",
+ "go.html": "2026-11-06",
  "go.template.html": "2026-11-19",
  "index.html": "2026-12-06",
  "partials/footer.ar.html": "2026-11-23",
  "partials/footer.en.html": "2026-11-23",
- "partials/head.html": "2026-11-19",
- "partials/header.html": "2026-11-19",
+ "partials/head.html": "2026-11-06",
+ "partials/header.html": "2026-11-14",
  "terms.html": "2026-12-06"
 }
