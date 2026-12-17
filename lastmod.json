@@ -1,6 +1,6 @@
 {
  "404.html": "2026-11-06",
- "delete-account.html": "2026-12-06",
+ "delete-account.html": "2026-12-17",
  "delete-data.html": "2026-12-06",
  "features/en/gold-news.html": "2026-12-06",
  "features/en/gold-portfolio.html": "2026-12-06",
@@ -27,7 +27,7 @@
  "go-ar.html": "2026-11-06",
  "go.html": "2026-11-06",
  "go.template.html": "2026-11-19",
- "index.html": "2026-12-11",
+ "index.html": "2026-12-17",
  "partials/footer.ar.html": "2026-11-23",
  "partials/footer.en.html": "2026-11-23",
  "partials/head.html": "2026-11-06",
