@@ -75,6 +75,16 @@
       return null; // private browsing can block storage
     }
   }
+  // The language this tab last showed. sessionStorage: it ends with the tab, so a fresh visit
+  // later follows the phone again.
+  function shownLang() {
+    try {
+      var v = sessionStorage.getItem("nafis-privacy-shown");
+      return v === "ar" || v === "en" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
   // A deep link to a section anchor wins over the stored choice, so a shared section link
   // always lands on the section it names.
   function pick() {
@@ -87,6 +97,11 @@
     if (/bot|crawl|spider|slurp/i.test(navigator.userAgent || "")) return served;
     // Someone who opened the Arabic install URL asked for Arabic, whatever their phone's locale.
     if (alt && served === "ar") return "ar";
+    // The language this tab was last SHOWN carries to the next page, so a link never changes it:
+    // only the toggle (stored above) does. Without this, an English page on an Arabic-locale
+    // phone flipped to Arabic the moment a nav link opened the next page.
+    var shown = shownLang();
+    if (shown) return shown;
     return (navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
   }
   var lang = pick();
@@ -95,6 +110,11 @@
     root.style.visibility = "hidden";
     location.replace(alt + location.search + location.hash);
     return;
+  }
+  try {
+    sessionStorage.setItem("nafis-privacy-shown", lang);
+  } catch (e) {
+    // Blocked storage: the next page falls back to the phone's language.
   }
   root.lang = lang;
   root.dir = lang === "ar" ? "rtl" : "ltr";
@@ -109,7 +129,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق نفيس",
         "url": "https://www.mohamedgado.com/projects/nafis/privacy",
         "inLanguage": ["ar", "en"],
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-17",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -176,7 +196,7 @@
           المالية تبقى على جهازك ما لم تسجّل الدخول إلى نفيس Pro وتفعّل النسخ السحابي أو خزنة مشتركة.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-11">١١ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-17">١٧ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.47.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.nafis</code>
         </p>
         </div>
@@ -506,7 +526,7 @@
         <ul>
           <li>
             <strong>الحساب:</strong> تسجّل الدخول عبر Google أو Apple، ولا توجد كلمة مرور. يحفظ خادم
-            نفيس اسمك وبريدك ومعرّف حسابك لدى المزوّد وجلسات الدخول.
+            نفيس اسمك وبريدك ومعرّف حسابك لدى المزوّد وجلسات الدخول، وتسجّل كل جلسة عنوان IP ونوع الجهاز أو المتصفح الذي فتحها.
           </li>
           <li>
             <strong>النسخ السحابي:</strong> عند تفعيله يرفع التطبيق النسخة الاحتياطية الكاملة نفسها
@@ -705,7 +725,7 @@
 
         <h2 id="ar-15">١٥. روابط خارجية وخدمات الغير</h2>
         <p>
-          عند فتح مقال في المتصفح أو زيارة موقع ناشر، تنطبق سياسة ذلك الموقع. سياسات الخدمات
+          عند فتح مقال في المتصفح أو زيارة موقع ناشر، تنطبق سياسة ذلك الموقع. وينطبق الأمر نفسه على الروابط التي تضغط عليها بنفسك: «المزيد منّا» في الإعدادات يفتح تطبيقات نفيس الشقيقة ومواقعه، وأزرار الاتصال وواتساب والخريطة لدى الصائغ تفتح تطبيق هاتفك المخصّص لها. سياسات الخدمات
           المذكورة أعلاه:
         </p>
         <ul>
@@ -781,7 +801,7 @@
           cloud backup or a shared vault.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-11">11 December 2026</time></b> · Covers app
+          Last updated: <b><time datetime="2026-12-17">17 December 2026</time></b> · Covers app
           version <b>1.47.0</b> and later · Package <code>com.mohamedgado.nafis</code>
         </p>
         </div>
@@ -1141,8 +1161,7 @@
         <ul>
           <li>
             <strong>Account:</strong> you sign in with Google or Apple. There is no password. The
-            Nafis server stores your name, email, the provider's account id and your sign-in
-            sessions.
+            Nafis server stores your name, email, the provider's account id and your sign-in sessions, and each session records the IP address and device or browser type it was opened from.
           </li>
           <li>
             <strong>Cloud backup:</strong> when it is on, the app uploads the same full backup you
@@ -1349,7 +1368,7 @@
         <h2 id="en-15">15. External links and third parties</h2>
         <p>
           When you open an article in your browser or visit a publisher site, that site's own
-          policy applies. Policies of the services named above:
+          policy applies. The same goes for the links you tap yourself: "More from us" in Settings opens Nafis's sister apps and sites, and a jeweller's call, WhatsApp or map button opens your phone's own app for it. Policies of the services named above:
         </p>
         <ul>
           <li><a href="https://posthog.com/privacy" rel="noopener">PostHog</a></li>

@@ -69,6 +69,16 @@
       return null; // private browsing can block storage
     }
   }
+  // The language this tab last showed. sessionStorage: it ends with the tab, so a fresh visit
+  // later follows the phone again.
+  function shownLang() {
+    try {
+      var v = sessionStorage.getItem("nafis-privacy-shown");
+      return v === "ar" || v === "en" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
   // A deep link to a section anchor wins over the stored choice, so a shared section link
   // always lands on the section it names.
   function pick() {
@@ -81,6 +91,11 @@
     if (/bot|crawl|spider|slurp/i.test(navigator.userAgent || "")) return served;
     // Someone who opened the Arabic install URL asked for Arabic, whatever their phone's locale.
     if (alt && served === "ar") return "ar";
+    // The language this tab was last SHOWN carries to the next page, so a link never changes it:
+    // only the toggle (stored above) does. Without this, an English page on an Arabic-locale
+    // phone flipped to Arabic the moment a nav link opened the next page.
+    var shown = shownLang();
+    if (shown) return shown;
     return (navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
   }
   var lang = pick();
@@ -89,6 +104,11 @@
     root.style.visibility = "hidden";
     location.replace(alt + location.search + location.hash);
     return;
+  }
+  try {
+    sessionStorage.setItem("nafis-privacy-shown", lang);
+  } catch (e) {
+    // Blocked storage: the next page falls back to the phone's language.
   }
   root.lang = lang;
   root.dir = lang === "ar" ? "rtl" : "ltr";
@@ -181,7 +201,7 @@
           اختياري، ومتاح فقط لمشتركي <b>نفيس Pro</b> عبر تسجيل الدخول بجوجل أو Apple. مستخدم النسخة
           المجانية لا يسجّل دخول أصلًا، ولا يوجد له أي حساب أو بيانات على خوادمنا.
         </p>
-        <p class="meta">آخر تحديث: <b><time datetime="2026-12-06">٦ ديسمبر ٢٠٢٦</time></b></p>
+        <p class="meta">آخر تحديث: <b><time datetime="2026-12-17">١٧ ديسمبر ٢٠٢٦</time></b></p>
         </div>
 
         <div class="prose">
@@ -191,7 +211,7 @@
           <ul>
             <li>الحساب لمشتركي نفيس Pro فقط. المستخدم المجاني لا يسجّل دخول ولا نحتفظ له بشيء.</li>
             <li>
-              الحساب يحفظ اسمك وبريدك الإلكتروني من جوجل/Apple وجلسات الدخول. وإن فعّلتها، يحفظ أيضًا
+              الحساب يحفظ اسمك وبريدك الإلكتروني من جوجل/Apple وجلسات الدخول (مع عنوان IP ونوع الجهاز الذي فُتحت منه كل جلسة). وإن فعّلتها، يحفظ أيضًا
               نسخة سحابية من خزنتك وإعداداتك وأهدافك وتنبيهاتك، والخزنات المشتركة التي تنشئها أو
               تنضم إليها، وتسجيل تنبيهات الخادم، ورمز دعوتك. كلها مشفّرة أثناء التخزين والنقل. لا شيء
               غير ذلك.
@@ -245,7 +265,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>اسمك وبريدك الإلكتروني وجلسات الدخول (جوجل/Apple)</td>
+                <td>اسمك وبريدك الإلكتروني وجلسات الدخول بعنوان IP ونوع الجهاز (جوجل/Apple)</td>
                 <td>خادم نفيس</td>
                 <td>يُحذف فورًا من داخل التطبيق، أو خلال ٧ أيام إن طلبته بالبريد</td>
               </tr>
@@ -330,7 +350,7 @@
           <b>Nafis Pro</b> subscribers, signed in with Google or Apple. A free-tier user never
           signs in and has no account or data on our servers.
         </p>
-        <p class="meta">Last updated: <b><time datetime="2026-12-06">6 December 2026</time></b></p>
+        <p class="meta">Last updated: <b><time datetime="2026-12-17">17 December 2026</time></b></p>
         </div>
 
         <div class="prose">
@@ -340,7 +360,7 @@
           <ul>
             <li>The account is for Nafis Pro subscribers only. A free user never signs in and we hold nothing for them.</li>
             <li>
-              The account stores your name and email from Google/Apple and your sign-in sessions. If
+              The account stores your name and email from Google/Apple and your sign-in sessions (with the IP address and device type each was opened from). If
               you turn them on, it also keeps a cloud copy of your vault, settings, goals and alerts,
               the shared vaults you create or join, your server-alert registration and your invite
               code. All of it is encrypted at rest and in transit. Nothing else.
@@ -395,7 +415,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>Your name, email and sign-in sessions (Google/Apple)</td>
+                <td>Your name, email and sign-in sessions with their IP address and device type (Google/Apple)</td>
                 <td>Nafis server</td>
                 <td>Deleted immediately in the app, or within 7 days by email request</td>
               </tr>

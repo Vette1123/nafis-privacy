@@ -26,3 +26,4 @@
 | 2026-12-05 | [Design detector pass](2026-12-05-design-detector-pass.md) | The reading-column cap lives in every grid that holds .prose; fix the partial and rebuild |
 | 2026-12-06 | [Feature pages: depth for "Crawled, not indexed"](2026-12-06-feature-pages-depth.md) | Count words inside `<main>`; UI names in how-to copy come from the app's i18n strings |
 | 2026-12-06 | [Policy caught up with Pro](2026-12-06-policy-pro-account.md) | Sign-in, cloud backup, shared vaults, server alerts and biometrics disclosed in both languages; "no accounts" is pinned out by a test. |
+| 2026-12-17 | [The nav keeps the language the reader is shown](2026-12-17-nav-keeps-language.md) | Only the toggle changes language; the language shown carries to the next page via sessionStorage. |
