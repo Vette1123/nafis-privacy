@@ -129,7 +129,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق نفيس",
         "url": "https://www.mohamedgado.com/projects/nafis/privacy",
         "inLanguage": ["ar", "en"],
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-22",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -196,8 +196,8 @@
           المالية تبقى على جهازك ما لم تسجّل الدخول إلى نفيس Pro وتفعّل النسخ السحابي أو خزنة مشتركة.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-17">١٧ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
-          <b>1.47.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.nafis</code>
+          آخر تحديث: <b><time datetime="2026-12-22">٢٢ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          <b>1.49.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.nafis</code>
         </p>
         </div>
 
@@ -421,6 +421,30 @@
           </p>
         </div>
 
+        <h3 id="ar-3-reports">بلاغات «تواصل معنا»</h3>
+        <p>
+          إذا أرسلت مشكلة أو اقتراحًا من شاشة «تواصل معنا» أو كتبت ردًا في محادثة بلاغ، يصل إلينا ما
+          كتبته، وما ترفقه من لقطات شاشة تختارها، وبريدًا للرد إن أضفته (وإن كنت مسجّل الدخول
+          يُستخدم بريد حسابك)، ومعه إصدار التطبيق والنظام وطراز الهاتف واللغة والمظهر وحالة إذن
+          الإشعارات ووقت آخر تحديث للأسعار، وهل تستخدم نفيس Pro.
+          <strong>لا يحمل البلاغ تلقائيًا أي مبالغ أو ممتلكات</strong> ولا أي بيانات من خزنتك أو أهدافك
+          أو زكاتك. أما ما تكتبه بنفسك أو يظهر في لقطة تختارها فيصل إلينا كما هو.
+        </p>
+        <p>
+          تأتي لقطات الشاشة عبر منتقي الصور في النظام، فلا يرى التطبيق إلا الصور التي تختارها.
+        </p>
+        <p>
+          ينقل خادمنا <code>nafis-api.boogado.workers.dev</code> البلاغ إلى مجموعة خاصة على
+          <strong>تيليجرام</strong> لا يقرؤها إلا المطوّر، ونردّ عليك داخل التطبيق. ولهذا يحتفظ خادمنا
+          بنص الرسائل، ورقم البلاغ ونوعه ولغته، وبصمة مشفّرة باتجاه واحد لمفتاح عشوائي يبقى على
+          هاتفك، فلا يفتح المحادثة إلا هاتفك. أما بريد الرد والتفاصيل التقنية والصور فتُحفظ في
+          تيليجرام لا على خادمنا.
+        </p>
+        <p>
+          تُحذف المحادثة من خادمنا بعد ١٨٠ يومًا من آخر رسالة فيها، أو بعد ٣٠ يومًا من إغلاقها. وتبقى
+          نسخة تيليجرام حتى نحذفها. ولحذف أي منهما قبل ذلك راسلنا بالبريد واذكر رقم البلاغ (القسم ١٧).
+        </p>
+
         <h2 id="ar-4">٤. بيانات الموقع</h2>
         <p>
           إذن الموقع <strong>اختياري</strong> ويُطلب فقط أثناء استخدام التطبيق. عند منحه،
@@ -445,8 +469,9 @@
         <p>
           يمكنك إضافة صورة لأي قطعة في الخزنة، من الكاميرا أو من معرض الصور. تُنسخ الصورة إلى
           مجلد التطبيق على جهازك ويُحفظ مسارها في قاعدة البيانات المحلية.
-          <strong>الصور لا تُرفع ولا تُحلَّل ولا تُشارك</strong>، ولا يُطلب إذن الكاميرا أو
-          الصور إلا في اللحظة التي تختار فيها إضافة صورة.
+          <strong>صور القطع لا تُرفع ولا تُحلَّل ولا تُشارك</strong>، ولا يُطلب إذن الكاميرا أو
+          الصور إلا في اللحظة التي تختار فيها إضافة صورة. ولا يغادر جهازك من الصور إلا اللقطات
+          التي ترفقها بنفسك ببلاغ (القسم ٣).
         </p>
 
         <h2 id="ar-6">٦. الإشعارات والتنبيهات</h2>
@@ -686,6 +711,11 @@
             مرتبطة بمعرّف مجهول لا يشير إليك. راسلنا لطلب حذفها.
           </li>
           <li>
+            <strong>بلاغات «تواصل معنا»:</strong> تُحذف المحادثة من خادمنا بعد ١٨٠ يومًا من آخر رسالة
+            فيها، أو بعد ٣٠ يومًا من إغلاقها. وتبقى النسخة في مجموعة تيليجرام الخاصة حتى نحذفها،
+            ونحذفها بناءً على طلبك (القسم ١٧).
+          </li>
+          <li>
             <strong>نسخك الاحتياطية:</strong> تحت سيطرتك أنت، لأنك من اختار مكان حفظها.
           </li>
           <li>
@@ -801,8 +831,8 @@
           cloud backup or a shared vault.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-17">17 December 2026</time></b> · Covers app
-          version <b>1.47.0</b> and later · Package <code>com.mohamedgado.nafis</code>
+          Last updated: <b><time datetime="2026-12-22">22 December 2026</time></b> · Covers app
+          version <b>1.49.0</b> and later · Package <code>com.mohamedgado.nafis</code>
         </p>
         </div>
 
@@ -1049,6 +1079,35 @@
           </p>
         </div>
 
+        <h3 id="en-3-reports">"Contact us" reports</h3>
+        <p>
+          When you send a problem or an idea from the Contact us screen, or write in a report's
+          chat, we receive what you wrote, any screenshots you choose to attach, and a reply email
+          if you give one (when you are signed in, your account email is used). With it come the app
+          version, system, phone model, language, theme, notification permission, the time of the
+          last price update and whether you use Nafis Pro.
+          <strong>The app never adds amounts or holdings to a report</strong>, or anything from your
+          vault, goals or zakat. What you type yourself, or what a screenshot you pick shows,
+          reaches us as it is.
+        </p>
+        <p>
+          Screenshots come through the system photo picker, so the app sees only the pictures you
+          choose.
+        </p>
+        <p>
+          Our server, <code>nafis-api.boogado.workers.dev</code>, passes the report to a private
+          <strong>Telegram</strong> group that only the developer reads, and we answer you inside
+          the app. For that, our server keeps the text of the messages, the report's number, type
+          and language, and a one-way hash of a random key that stays on your phone, so only your
+          phone can open the chat. The reply email, technical details and pictures are stored in
+          Telegram, not on our server.
+        </p>
+        <p>
+          A chat is deleted from our server 180 days after its last message, or 30 days after it is
+          closed. The Telegram copy stays until we delete it. To have either deleted sooner, email
+          us with the report's number (section 17).
+        </p>
+
         <h2 id="en-4">4. Location data</h2>
         <p>
           Location is <strong>optional</strong> and requested only while you use the app. When
@@ -1075,8 +1134,9 @@
         <p>
           You can attach a photo to a vault piece, from the camera or your gallery. The image is
           copied into the app's own folder and its path is saved in the local database.
-          <strong>Photos are never uploaded, analysed or shared</strong>, and the camera or photo
-          permission is requested only at the moment you choose to add one.
+          <strong>Vault photos are never uploaded, analysed or shared</strong>, and the camera or photo
+          permission is requested only at the moment you choose to add one. The only pictures that
+          leave your device are screenshots you attach to a report yourself (section 3).
         </p>
 
         <h2 id="en-6">6. Notifications and alerts</h2>
@@ -1321,6 +1381,11 @@
             <strong>Usage events:</strong> held by PostHog and Expo under their own retention
             policies, attached to an anonymous id that does not identify you. Email us to have
             them deleted.
+          </li>
+          <li>
+            <strong>"Contact us" reports:</strong> the chat is deleted from our server 180 days
+            after its last message, or 30 days after it is closed. The copy in the private Telegram
+            group stays until we delete it, which we do on request (section 17).
           </li>
           <li>
             <strong>Your backups:</strong> under your control, since you chose where to store them.
