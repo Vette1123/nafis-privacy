@@ -14,7 +14,7 @@ export const FEATURES = [
   {
     slug: 'gold-price-today',
     shot: 'home',
-    related: ['street-dollar', 'gold-portfolio', 'gold-news'],
+    related: ['street-dollar', 'gold-portfolio', 'gold-news', 'zakat-calculator-egypt', 'zakat-calculator-saudi-arabia'],
     en: {
       name: 'Gold price today',
       h1: "Today's gold price, the way your market trades it",
@@ -278,7 +278,7 @@ export const FEATURES = [
   {
     slug: 'gold-portfolio',
     shot: 'portfolio',
-    related: ['zakat-calculator', 'gold-tools', 'price-alerts'],
+    related: ['zakat-calculator', 'gold-tools', 'price-alerts', 'zakat-calculator-kuwait', 'zakat-calculator-saudi-arabia'],
     en: {
       name: 'Gold portfolio',
       h1: 'Your gold, valued at what you would actually get back',
@@ -696,7 +696,7 @@ export const FEATURES = [
   {
     slug: 'gold-tools',
     shot: 'calculator',
-    related: ['gold-portfolio', 'zakat-calculator', 'gold-price-today'],
+    related: ['gold-portfolio', 'zakat-calculator', 'gold-price-today', 'zakat-calculator-egypt', 'zakat-calculator-jordan'],
     en: {
       name: 'Gold calculators and tools',
       h1: 'A tool for every gold question',

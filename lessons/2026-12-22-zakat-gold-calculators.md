@@ -12,3 +12,5 @@ Checking one figure against an authority: with the day's prices the nisab matche
 
 ## Rules
 A country page exists only with that country's official text behind it. A new host in a page script means a CSP line and its test in portfolio-v1.
+
+A new page also needs links from pages people already visit: the gold price, portfolio and tools pages were linked to the country calculators the same day, after a count showed 4 links to each.
