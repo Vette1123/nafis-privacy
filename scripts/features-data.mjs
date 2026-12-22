@@ -8,6 +8,8 @@
 // `shot` is a go-img/<name> screenshot, set only where that screen really shows the feature.
 // `related` are slugs of other features, shown as cards under the FAQ.
 
+import { COUNTRY_PAGES } from './country-pages.mjs';
+
 export const FEATURES = [
   {
     slug: 'gold-price-today',
@@ -366,7 +368,8 @@ export const FEATURES = [
   {
     slug: 'zakat-calculator',
     shot: 'zakat',
-    related: ['gold-portfolio', 'gold-price-today', 'gold-tools'],
+    calc: 'eg',
+    related: ['zakat-calculator-egypt', 'zakat-calculator-saudi-arabia', 'zakat-calculator-kuwait', 'zakat-calculator-jordan', 'gold-portfolio', 'gold-price-today'],
     en: {
       name: 'Zakat on gold and silver',
       h1: 'Zakat on your holdings, worked out',
@@ -861,6 +864,7 @@ export const FEATURES = [
       ],
     },
   },
+  ...COUNTRY_PAGES,
 ];
 
 // Words that are not per-feature: both languages, one place.
@@ -868,7 +872,7 @@ export const UI = {
   en: {
     dir: 'ltr', locale: 'en_US', brand: 'Nafis',
     features: 'Features', breadcrumb: 'Breadcrumb', crumbDownload: 'Download Nafis',
-    whatH: 'What it does', howH: 'How it works', faqH: 'Questions', moreH: 'More in Nafis', allFeatures: 'All Nafis features',
+    whatH: 'What it does', ruleH: 'The rule here', sourcesH: 'Official sources, read on 22 December 2026', howH: 'How it works', faqH: 'Questions', moreH: 'More in Nafis', allFeatures: 'All Nafis features',
     ctaH: 'Gold prices that match your market.', ctaMeta: 'Free to use · No ads', downloadAria: 'Download Nafis',
     appleAlt: 'Download on the App Store', playAlt: 'Get it on Google Play', playImg: 'google-play-en.png',
     hubTitle: 'Nafis Features: Gold, Silver, Dollar, Zakat',
@@ -894,7 +898,7 @@ export const UI = {
   ar: {
     dir: 'rtl', locale: 'ar_EG', brand: 'نفيس',
     features: 'المزايا', breadcrumb: 'مسار التنقل', crumbDownload: 'تحميل نفيس',
-    whatH: 'ماذا يفعل', howH: 'كيف يعمل', faqH: 'أسئلة شائعة', moreH: 'المزيد في نفيس', allFeatures: 'كل مزايا نفيس',
+    whatH: 'ماذا يفعل', ruleH: 'الحكم والنصاب هنا', sourcesH: 'المصادر الرسمية، قُرئت يوم ٢٢ ديسمبر ٢٠٢٦', howH: 'كيف يعمل', faqH: 'أسئلة شائعة', moreH: 'المزيد في نفيس', allFeatures: 'كل مزايا نفيس',
     ctaH: 'أسعار ذهب تطابق سوقك.', ctaMeta: 'مجاني · بلا إعلانات', downloadAria: 'تحميل نفيس',
     appleAlt: 'حمّل من App Store', playAlt: 'احصل عليه من Google Play', playImg: 'google-play-ar.png',
     hubTitle: 'مزايا نفيس: الذهب والفضة والدولار والزكاة',

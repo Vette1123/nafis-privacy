@@ -162,6 +162,83 @@
       </div>
 
       <section class="sec">
+        <style>.calc{display:grid;gap:22px;padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}.calc fieldset{border:0;margin:0;padding:0;min-width:0}.calc legend{padding:0;margin:0 0 10px;font-weight:700}.calc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.calc .f{display:block;color:var(--soft);font-size:.95rem}.calc input:not([type=radio]),.calc select{display:block;width:100%;min-height:48px;margin-top:5px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}.calc input[aria-invalid]{border-color:#c8503c;box-shadow:inset 0 0 0 1px #c8503c}.calc .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.calc .opts label{display:grid;place-items:center;min-height:48px;padding:6px 10px;border:1px solid var(--line);border-radius:14px;text-align:center;cursor:pointer;line-height:1.35;transition:transform 140ms cubic-bezier(.23,1,.32,1)}.calc .opts label:active{transform:scale(.97)}.calc .opts input{position:absolute;opacity:0;pointer-events:none}.calc .opts label:has(:checked){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-weight:700}.calc .opts label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:2px}.calc .note{margin:10px 0 0;color:var(--soft);font-size:.92rem;line-height:1.7}.calc .out{padding:22px 0 0;border-top:1px solid var(--line)}.calc .out p{margin:0;color:var(--soft)}.calc .out .note{margin-top:18px}.calc .out .big{margin:2px 0 10px;color:var(--gold);font-size:clamp(2.1rem,8vw,3.2rem);font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.calc .out .big[data-empty]{color:var(--soft);font-size:1.5rem;font-weight:400}.calc dl{display:grid;gap:8px;margin:14px 0 0}.calc dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}.calc dt{color:var(--soft)}.calc dd{margin:0;margin-inline-start:auto;font-weight:700;font-variant-numeric:tabular-nums}.calc .rows{list-style:none;margin:0;padding:0}.calc .rows li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:13px 0;border-top:1px solid var(--line)}.calc .rows strong{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}.calc .rows li:first-child strong{color:var(--gold)}.calc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media (min-width:900px){.calc.two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 40px}.calc.two .in{display:grid;gap:22px}.calc.two .out{border-top:0;border-inline-start:1px solid var(--line);padding:0;padding-inline-start:40px}.calc.two .out>div{position:sticky;top:96px}}@media (max-width:899px){.calc .in{display:grid;gap:22px}}@media (max-width:479px){.calc .pick{grid-template-columns:minmax(0,1fr)}}@media (prefers-reduced-motion:reduce){.calc .opts label{transition:none}.calc .opts label:active{transform:none}}</style>
+        <h2>احسب زكاتك الآن</h2>
+        <form class="calc two">
+          <div class="in">
+            <label class="f">البلد والعملة<select name="cc"><option value="eg" selected>مصر (ج.م)</option><option value="sa">السعودية (ر.س)</option><option value="ae">الإمارات (د.إ)</option><option value="kw">الكويت (د.ك)</option><option value="qa">قطر (ر.ق)</option><option value="bh">البحرين (د.ب)</option><option value="om">عُمان (ر.ع)</option><option value="jo">الأردن (د.أ)</option></select></label>
+            <fieldset><legend>الذهب بالجرام</legend><div class="grid"><label class="f">عيار ٢٤<input name="g24" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="" /></label><label class="f">عيار ٢٢<input name="g22" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="" /></label><label class="f">عيار ٢١<input name="g21" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="" /></label><label class="f">عيار ١٨<input name="g18" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="" /></label></div></fieldset>
+            <div class="grid"><label class="f">الفضة الخالصة بالجرام<input name="silver" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="" /></label><label class="f">النقود والمدّخرات<input name="cash" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="" /></label></div>
+            <fieldset><legend>سعر الجرام</legend><div class="grid"><label class="f">ذهب عيار ٢٤<input name="pg" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="" /></label><label class="f">فضة خالصة<input name="ps" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="" /></label></div><p class="note state">نجلب السعر العالمي…</p></fieldset>
+            <fieldset><legend>النصاب محسوب على</legend><div class="opts"><label><input type="radio" name="by" value="gold" checked />الذهب</label><label><input type="radio" name="by" value="silver" />الفضة</label></div></fieldset>
+          </div>
+          <div class="out"><div><p>الزكاة المستحقة</p><p class="big" data-empty>—</p><p class="say">اكتب ما تملك لترى المستحق.</p>
+            <dl><div><dt>قيمة ما تملك</dt><dd>—</dd></div><div><dt>النصاب</dt><dd>—</dd></div></dl>
+            <p class="note">ما تكتبه يبقى في متصفحك. الأسعار من <a href="https://gold-api.com" rel="nofollow noopener">gold-api.com</a> و<a href="https://www.exchangerate-api.com" rel="nofollow noopener">Exchange&nbsp;Rate&nbsp;API</a>.</p><p class="sr" role="status"></p></div></div>
+        </form>
+        <script>
+          (function () {
+            var form=document.currentScript.previousElementSibling,lang="ar",T={"digits":"اكتب أرقامًا فقط، مثل ١٢٫٥.","zakatH":"احسب زكاتك الآن","country":"البلد والعملة","gold":"الذهب بالجرام","silver":"الفضة الخالصة بالجرام","cash":"النقود والمدّخرات","price":"سعر الجرام","goldPrice":"ذهب عيار ٢٤","silverPrice":"فضة خالصة","by":"النصاب محسوب على","byGold":"الذهب","bySilver":"الفضة","wait":"نجلب السعر العالمي…","live":"السعر العالمي الآن محوّلًا إلى عملتك. إن كان سعر محلّك مختلفًا فاكتبه بدلًا منه.","fail":"تعذّر جلب السعر. اكتب سعر الجرام من محلّك وسنكمل الحساب.","due":"الزكاة المستحقة","worth":"قيمة ما تملك","nisab":"النصاب","start":"اكتب ما تملك لترى المستحق.","needPrice":"اكتب سعر الجرام لنكمل الحساب.","below":"لم تبلغ النصاب. بقي","above":"بلغت النصاب. المستحق ٢٫٥٪ إن مرّ عليه حول قمري.","from":"الأسعار من","and":"و","privacy":"ما تكتبه يبقى في متصفحك.","goldH":"سعر الذهب العالمي بعملتك الآن","grams":"الوزن بالجرام","goldNote":"سعر عالمي استرشادي محوّل بسعر الصرف المعلن، بلا مصنعية ولا هامش محلّ. سعر الصاغة في بلدك قد يختلف، وتجده بيعًا وشراءً في التطبيق.","goldFail":"تعذّر جلب السعر الآن. حدّث الصفحة بعد قليل."},C={"eg":{"cur":"EGP","pure":74.375,"ar":"مصر","en":"Egypt","sign":"ج.م"},"sa":{"cur":"SAR","pure":85,"ar":"السعودية","en":"Saudi Arabia","sign":"ر.س"},"ae":{"cur":"AED","pure":85,"ar":"الإمارات","en":"UAE","sign":"د.إ"},"kw":{"cur":"KWD","pure":85,"ar":"الكويت","en":"Kuwait","sign":"د.ك"},"qa":{"cur":"QAR","pure":85,"ar":"قطر","en":"Qatar","sign":"ر.ق"},"bh":{"cur":"BHD","pure":85,"ar":"البحرين","en":"Bahrain","sign":"د.ب"},"om":{"cur":"OMR","pure":85,"ar":"عُمان","en":"Oman","sign":"ر.ع"},"jo":{"cur":"JOD","pure":85,"ar":"الأردن","en":"Jordan","sign":"د.أ"}},live=null;
+var read=function readNumber(s) {
+  s = s.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/٫/g, '.').replace(/[٬\s]/g, '').replace(/،/g, ',');
+  if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(',', '.');
+  else if (/^\d{1,3}(,\d{2,3})*,\d{3}(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
+  return /^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : NaN;
+},mark=function markBad(form, read) {
+  let bad = false;
+  form.querySelectorAll('input[type=text]').forEach(function (i) {
+    if (isNaN(read(i.value))) { i.setAttribute('aria-invalid', 'true'); bad = true; }
+    else i.removeAttribute('aria-invalid');
+  });
+  return bad;
+},show=function showNumber(n, lang, places) {
+  return n.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US', { minimumFractionDigits: places, maximumFractionDigits: places });
+},load=function loadPrices(done) {
+  const get = function (u) { return fetch(u, { signal: AbortSignal.timeout(12000) }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
+  Promise.all([get('https://api.gold-api.com/price/XAU'), get('https://api.gold-api.com/price/XAG'), get('https://open.er-api.com/v6/latest/USD')])
+    .then(function (a) { if (!(a[0].price > 0 && a[1].price > 0 && a[2].rates)) throw 0; return { gold: a[0].price / 31.1034768, silver: a[1].price / 31.1034768, rates: a[2].rates }; })
+    .catch(function () { return null; }).then(done);
+};
+function el(n){return form.elements[n]}
+function money(n){var c=C[el("cc").value],three=/KWD|BHD|OMR|JOD/.test(c.cur),s=show(n,lang,three?3:2);return lang==="ar"?s+" "+c.sign:c.cur+" "+s}
+            var calc=function zakat(own, price, pure, by) {
+  let gold = 0;
+  for (const k in own.gold) gold += (own.gold[k] * k) / 24;
+  const need = by === 'silver' ? price.silver : price.gold;
+  if (!need || (gold && !price.gold) || (own.silver && !price.silver)) return null;
+  const worth = gold * price.gold + own.silver * price.silver + own.cash;
+  const nisab = by === 'silver' ? 595 * price.silver : pure * price.gold;
+  return { worth, nisab, due: worth >= nisab ? worth * 0.025 : 0 };
+},typed={},wait;
+            function put(s,v){form.querySelector(s).textContent=v}
+            function fill(){
+              if(!live)return;
+              var c=C[el("cc").value],rate=live.rates[c.cur],p=/KWD|BHD|OMR|JOD/.test(c.cur)?3:2;
+              if(!rate)return;
+              if(!typed.pg)el("pg").value=show(live.gold*rate,lang,p);
+              if(!typed.ps)el("ps").value=show(live.silver*rate,lang,p);
+            }
+            function draw(){
+              var own={gold:{},silver:read(el("silver").value),cash:read(el("cash").value)};
+              [24,22,21,18].forEach(function(k){own.gold[k]=read(el("g"+k).value)});
+              var bad=mark(form,read),r=bad?null:calc(own,{gold:read(el("pg").value),silver:read(el("ps").value)},C[el("cc").value].pure,el("by").value),d=form.querySelectorAll("dd");
+              d[0].textContent=r&&r.worth?money(r.worth):"—";d[1].textContent=r?money(r.nisab):"—";
+              var b=form.querySelector(".big"),has=!!(r&&r.worth);b.textContent=has?money(r.due):"—";b.toggleAttribute("data-empty",!has);
+              put(".say",bad?T.digits:!r?T.needPrice:!r.worth?T.start:r.due?T.above:T.below+" "+money(r.nisab-r.worth));
+              clearTimeout(wait);wait=setTimeout(function(){put(".sr",bad?T.digits:has?T.due+": "+form.querySelector(".big").textContent+". "+form.querySelector(".say").textContent:"")},800);
+            }
+            form.addEventListener("input",function(e){
+              var n=e.target.name;
+              if(n==="pg"||n==="ps")typed[n]=e.target.value!=="";
+              if(n==="cc"){typed={};fill()}
+              draw();
+            });
+            form.addEventListener("submit",function(e){e.preventDefault()});
+            load(function(x){live=x;put(".state",x?T.live:T.fail);fill();draw()});
+          })();
+        </script>
+      </section>
+      <section class="sec">
         <h2>ماذا يفعل</h2>
         <ul class="points">
           <li>النصاب هو قيمة ٨٥ جرامًا من الذهب الخالص بسعر البيع اليوم، بعملتك.</li>
@@ -217,7 +294,7 @@
 
       <section class="sec">
         <h2>المزيد في نفيس</h2>
-<ul class="cards"><li><a href="https://www.mohamedgado.com/projects/nafis/features/gold-portfolio"><h3>محفظة الذهب</h3><span>المحفظة تخصم المصنعية التي لا يردّها المحل، فترى ما ستقبضه اليوم لا رقمًا لن تراه.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features/gold-price-today"><h3>سعر الذهب اليوم</h3><span>ليس سعر الأونصة البعيد، بل الرقم الذي يقوله صائغ حيّك، للجرام، بالعيار الذي تشتريه فعلًا.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features/gold-tools"><h3>حاسبات وأدوات الذهب</h3><span>«ذهبي بكام؟» على بعد شاشة واحدة، ومعها أداة لكل سؤال يلي ذلك.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features"><h3>كل مزايا نفيس</h3><span>الذهب والفضة والعملات والعملات الرقمية محليًا في تطبيق واحد هادئ، ومعها محفظة وزكاة وتنبيهات.</span></a></li></ul>
+<ul class="cards"><li><a href="https://www.mohamedgado.com/projects/nafis/features/zakat-calculator-egypt"><h3>حاسبة الزكاة في مصر</h3><span>اكتب ما تملك، واعرف هل بلغت النصاب وكم المستحق بالجنيه. النصاب هنا على عيار ٢١، كما تفتي دار الإفتاء المصرية.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features/zakat-calculator-saudi-arabia"><h3>حاسبة الزكاة في السعودية</h3><span>اكتب ما تملك، واعرف هل بلغت النصاب وكم المستحق بالريال، وفق دليل زكاة الأفراد من هيئة الزكاة والضريبة والجمارك.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features/zakat-calculator-kuwait"><h3>حاسبة الزكاة في الكويت</h3><span>اكتب ما تملك، واعرف هل بلغت النصاب وكم المستحق بالدينار. النصاب كما يعلنه بيت الزكاة.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features/zakat-calculator-jordan"><h3>حاسبة الزكاة في الأردن</h3><span>اكتب ما تملك، واعرف هل بلغت النصاب وكم المستحق بالدينار، كما تفتي دائرة الإفتاء العام في الأردن.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features/gold-portfolio"><h3>محفظة الذهب</h3><span>المحفظة تخصم المصنعية التي لا يردّها المحل، فترى ما ستقبضه اليوم لا رقمًا لن تراه.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features/gold-price-today"><h3>سعر الذهب اليوم</h3><span>ليس سعر الأونصة البعيد، بل الرقم الذي يقوله صائغ حيّك، للجرام، بالعيار الذي تشتريه فعلًا.</span></a></li><li><a href="https://www.mohamedgado.com/projects/nafis/features"><h3>كل مزايا نفيس</h3><span>الذهب والفضة والعملات والعملات الرقمية محليًا في تطبيق واحد هادئ، ومعها محفظة وزكاة وتنبيهات.</span></a></li></ul>
       </section>
       </div>
 

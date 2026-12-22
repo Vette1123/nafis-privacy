@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyPartials, css, localImages, SITE } from './partials.mjs';
 import { FEATURES, UI } from './features-data.mjs';
+import { goldWidget, zakatWidget } from './calculators.mjs';
 import { BASE, cards, crumbs, cta, esc, faqHtml, featureUrl, featuresUrl, graph, shell, shot, stores } from './components.mjs';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,6 +38,23 @@ const STEPS_CSS = '.steps{counter-reset:step}.steps li{counter-increment:step;di
   + '.steps li::before{content:counter(step);flex:none;display:inline-grid;place-items:center;width:28px;height:28px;'
   + 'border-radius:50%;background:var(--gold);color:var(--bg);font-weight:700;line-height:1}';
 
+/** The live calculator a page carries, if any. `cc` or `calc`: the country picked at the start. */
+function widget(lang, f) {
+  if (f.slug === 'gold-price-today') return goldWidget(lang);
+  const cc = f.cc ?? f.calc;
+  return cc ? zakatWidget(lang, cc) : '';
+}
+
+/** Where a country page's rulings were read. */
+const sources = (lang, ui, f) => (f.sources ? `
+      <section class="sec">
+        <h2>${esc(ui.sourcesH)}</h2>
+        <ul class="points">
+${f.sources.map(([href, ar, en]) => `          <li><span><a href="${esc(href)}" rel="nofollow noopener">${esc(lang === 'ar' ? ar : en)}</a></span></li>`).join('\n')}
+        </ul>
+      </section>
+` : '');
+
 function featurePage(lang, f) {
   const ui = UI[lang];
   const c = f[lang];
@@ -44,9 +62,9 @@ function featurePage(lang, f) {
   const altLang = lang === 'ar' ? 'en' : 'ar';
   const trail = [[ui.brand, BASE], [ui.features, featuresUrl(lang)], [c.name, url]];
   const body = `${head(lang, ui, { trail: [trail[0], trail[1], [c.name]], h1: c.h1, lede: c.lede, campaign: `feature-${f.slug}`, shotFile: f.shot, shotAlt: f.shot && ui.shotAlt[f.shot] })}
-
+${widget(lang, f)}
       <section class="sec">
-        <h2>${esc(ui.whatH)}</h2>
+        <h2>${esc(f.cc ? ui.ruleH : ui.whatH)}</h2>
         <ul class="points">
 ${c.points.map((p) => `          <li>${esc(p)}</li>`).join('\n')}
         </ul>
@@ -72,7 +90,7 @@ ${c.how.map((s) => `          <li>${esc(s)}</li>`).join('\n')}
         <h2>${esc(h)}</h2>
         <p>${esc(p)}</p>
       </section>
-`).join('')}
+`).join('')}${sources(lang, ui, f)}
 ${faqHtml(ui, c.faq)}
 
       <section class="sec">
