@@ -20,3 +20,14 @@ test('the photo section does not deny the screenshots a person attaches', () => 
   assert.doesNotMatch(html, /<strong>Photos are never uploaded/);
   assert.doesNotMatch(html, /<strong>الصور لا تُرفع/);
 });
+
+test('the data deletion page says how to delete a report, in both languages', () => {
+  const page = fs.readFileSync(path.join(import.meta.dirname, '..', 'delete-data.html'), 'utf8');
+  const cut = page.indexOf('id="doc-en"');
+  for (const [half, telegram, days] of [[page.slice(0, cut), 'تيليجرام', '١٨٠ يومًا'], [page.slice(cut), 'Telegram', '180 days']]) {
+    // Once in the steps, once in the table.
+    assert.ok(half.split(telegram).length >= 3, telegram);
+    assert.ok(half.includes(days), days);
+  }
+  assert.doesNotMatch(page, /The only thing that leaves your device|الشيء الوحيد الذي يغادر جهازك/);
+});
