@@ -149,7 +149,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const files = buildAll();
   // The portfolio proxies these pages and is their canonical home; its sitemap, llms.txt,
   // IndexNow and check:prod read this slug list. Skipped where there is no checkout (CI).
-  const portfolio = path.join(repo, '../../Next/portfolio-v1');
+  const portfolio = path.join(repo, '../../../Next/portfolio-v1');
   if (fs.existsSync(path.join(portfolio, 'content'))) {
     files.set(path.join(portfolio, 'content/nafis-feature-pages.json'), featureKeysJson());
   } else console.log(`portfolio skipped: no checkout at ${portfolio}`);
