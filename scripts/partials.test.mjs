@@ -245,6 +245,7 @@ test('header.js: hides going down, returns going up, ignores jitter and keeps fo
     addEventListener: (t, f) => (handlers[t] = f),
     requestAnimationFrame: (f) => f(),
     performance: { now: () => now },
+    navigator: { userAgent: '' },
     window: {},
   };
   vm.runInNewContext(readFileSync(new URL('../partials/header.js', import.meta.url), 'utf8'), ctx);
