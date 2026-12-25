@@ -636,6 +636,7 @@ export const FEATURES = [
       ],
       faq: [
         ['Can I see the price on a past day?', 'Yes. Scrub the chart and read the exact price for that day.'],
+        ['Can I see Dubai\'s gold price history month by month?', 'Yes. Choose the UAE as your country and the graph reads in dirhams per gram, for the karat you pick. The monthly returns grid shows how much each month rose or fell. Older days are worked out from the world gold price in dirhams, so a shop\'s own price on that day may have differed a little.'],
         ['Can I compare gold with other assets?', 'Yes. Put gold against the dollar, silver or Bitcoin on one axis.'],
         ['What is the time machine?', 'A "what if I had bought…" tool, with a simulator for buying a little every month.'],
         ['How far back does the chart go?', 'You can view a week, a month, three months or the whole history Nafis holds. With Nafis Pro, every chart opens a 5-year window.'],
@@ -672,6 +673,7 @@ export const FEATURES = [
       ],
       faq: [
         ['هل أرى السعر في يوم سابق؟', 'نعم. مرّر على الرسم واقرأ السعر بالضبط في ذلك اليوم.'],
+        ['هل أرى تاريخ سعر الذهب في دبي شهرًا بشهر؟', 'نعم. اختر الإمارات بلدًا لك، فيُقرأ الرسم بالدرهم للجرام وبالعيار الذي تختاره، ويبيّن جدول عائد كل شهر كم ارتفع الشهر أو انخفض. والأيام الأقدم محسوبة من سعر الذهب العالمي بالدرهم، فقد يختلف عنها سعر المحل في ذلك اليوم قليلًا.'],
         ['هل أقارن الذهب بأصول أخرى؟', 'نعم. ضع الذهب مقابل الدولار أو الفضة أو البيتكوين على محور واحد.'],
         ['ما آلة الزمن؟', 'أداة «لو اشتريت…» مع محاكٍ لشراء مبلغ صغير كل شهر.'],
         ['إلى أي مدى يرجع الرسم؟', 'يمكنك عرض أسبوع أو شهر أو ٣ شهور أو كامل التاريخ الذي يحتفظ به نفيس. ومع نفيس برو يفتح كل رسم على نافذة ٥ سنوات.'],

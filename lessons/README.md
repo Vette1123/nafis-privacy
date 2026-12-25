@@ -30,3 +30,4 @@
 | 2026-12-06 | [Feature pages: depth for "Crawled, not indexed"](2026-12-06-feature-pages-depth.md) | Count words inside `<main>`; UI names in how-to copy come from the app's i18n strings |
 | 2026-12-06 | [Policy caught up with Pro](2026-12-06-policy-pro-account.md) | Sign-in, cloud backup, shared vaults, server alerts and biometrics disclosed in both languages; "no accounts" is pinned out by a test. |
 | 2026-12-17 | [The nav keeps the language the reader is shown](2026-12-17-nav-keeps-language.md) | Only the toggle changes language; the language shown carries to the next page via sessionStorage. |
+| 2026-12-25 | [No gold price table without a licence](2026-12-25-no-price-table-without-a-licence.md) | IMF asks for written permission, the mirror is 18 months old, the World Bank gold licence is unconfirmed; the page answers with what the app does |
