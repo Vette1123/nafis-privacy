@@ -2,6 +2,7 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-26 | [One Pages build per push](2026-12-26-one-pages-build-per-push.md) | CI for the four app sites lives in masareef-privacy's shared workflows. |
 | 2026-12-25 | [Phone tables are one card per row](2026-12-25-phone-tables-as-cards.md) | A fix in one privacy repo is owed to the other three; open the screenshot, passing checks missed a broken caption. |
 | 2026-12-24 | [The header's Download opened another page](2026-12-24-download-went-to-a-page.md) | 59 of 132 phone visits that tapped it never reached a store; it now takes the page's own badge link. Read the taps that are not conversions. |
 | 2026-12-22 | [Working zakat and gold calculators](2026-12-22-zakat-gold-calculators.md) | A country page needs that country's official text; a new API host needs a CSP line in portfolio-v1. |

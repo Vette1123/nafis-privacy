@@ -159,7 +159,7 @@ grep -oE 'android:name="android.permission.[A-Z_]+"' \
 
 ## Maintaining it
 
-Edit the page directly, commit, push. GitHub Pages redeploys from `main` within about
+Edit the page directly, commit, push. `publish.yml` publishes `main` to GitHub Pages within about
 a minute.
 
 Every substantive edit must:

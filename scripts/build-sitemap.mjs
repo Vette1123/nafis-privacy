@@ -1,5 +1,5 @@
 // sitemap.xml: every indexable page, at its canonical URL, dated from lastmod.json (the
-// lastmod workflow writes that from git). A page the file does not know yet is dated today.
+// publish workflow writes that from git). A page the file does not know yet is dated today.
 //   node scripts/build-sitemap.mjs           write it
 //   node scripts/build-sitemap.mjs --check   exit 1 when it is stale
 import fs from 'node:fs';
