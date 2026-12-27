@@ -33,3 +33,4 @@
 | 2026-12-06 | [Policy caught up with Pro](2026-12-06-policy-pro-account.md) | Sign-in, cloud backup, shared vaults, server alerts and biometrics disclosed in both languages; "no accounts" is pinned out by a test. |
 | 2026-12-17 | [The nav keeps the language the reader is shown](2026-12-17-nav-keeps-language.md) | Only the toggle changes language; the language shown carries to the next page via sessionStorage. |
 | 2026-12-25 | [No gold price table without a licence](2026-12-25-no-price-table-without-a-licence.md) | IMF asks for written permission, the mirror is 18 months old, the World Bank gold licence is unconfirmed; the page answers with what the app does |
+| 2026-12-27 | [The weekly recovery copy](2026-12-27-weekly-recovery-copy.md) | Said on the page before the first copy is kept; every page that promises a deletion time says it, in both languages |
