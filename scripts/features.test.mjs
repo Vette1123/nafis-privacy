@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FEATURES, UI } from './features-data.mjs';
+import { COUNTRY_PAGES } from './country-pages.mjs';
 import { buildAll } from './build-features.mjs';
 
 const slugs = new Set(FEATURES.map((f) => f.slug));
@@ -121,4 +122,26 @@ test('the Arabic portfolio copy never says the value includes the making charge'
   const p = FEATURES.find((f) => f.slug === 'gold-portfolio').ar;
   assert.doesNotMatch(JSON.stringify(p), /شاملةً المصنعية|تحتسب المصنعية،/);
   assert.match(p.description, /بعد خصم المصنعية/);
+});
+
+// 27 Dec: the page named seven countries and offered an eighth.
+test('the gold price page names every market the app offers', () => {
+  const gold = FEATURES.find((f) => f.slug === 'gold-price-today');
+  const markets = {
+    en: ['Egypt', 'United States', 'Saudi Arabia', 'UAE', 'Kuwait', 'Qatar', 'Bahrain', 'Oman', 'Jordan', 'United Kingdom', 'eurozone', 'Türkiye', 'Lebanon', 'Palestine', 'Morocco', 'Tunisia'],
+    ar: ['مصر', 'الولايات المتحدة', 'السعودية', 'الإمارات', 'الكويت', 'قطر', 'البحرين', 'عُمان', 'الأردن', 'بريطانيا', 'منطقة اليورو', 'تركيا', 'لبنان', 'فلسطين', 'المغرب', 'تونس'],
+  };
+  for (const lang of ['ar', 'en']) {
+    const answer = gold[lang].faq.map((f) => f.join(' ')).join(' ');
+    for (const m of markets[lang]) assert.ok(answer.includes(m), `${lang}: ${m}`);
+  }
+});
+
+// 27 Dec: Egypt's page works with 85 g of 21K and Saudi cash with silver, then sent the reader to an
+// app that always measures nisab on 85 g of pure gold (nafis-app/lib/vault/value.ts).
+test('a country zakat page says which nisab the app itself uses', () => {
+  for (const f of COUNTRY_PAGES) {
+    assert.ok(JSON.stringify(f.en.sections).includes('The app always measures nisab as 85 grams of pure gold'), f.slug);
+    assert.ok(JSON.stringify(f.ar.sections).includes('ويحسب التطبيق النصاب دائمًا على ٨٥ جرامًا من الذهب الخالص'), f.slug);
+  }
 });

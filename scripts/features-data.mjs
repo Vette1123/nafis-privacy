@@ -40,7 +40,7 @@ export const FEATURES = [
       ],
       faq: [
         ['Which gold price does Nafis show?', 'The local buy and sell price per gram for 24K, 22K, 21K and 18K. It blends international spot with the local market dollar, so it matches your jeweller.'],
-        ['Which countries does Nafis cover?', 'Egypt and the Gulf: Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain and Oman. Nafis finds your country automatically, or you pick it.'],
+        ['Which countries does Nafis cover?', 'Egypt, Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain, Oman, Jordan, Lebanon, Palestine, Morocco, Tunisia, Türkiye, the United Kingdom, the eurozone and the United States. Nafis finds your country automatically, or you pick it.'],
         ['Can I see the gold price without internet?', 'Yes. Prices are cached on your phone, so Nafis opens instantly and keeps working offline.'],
         ['What is the difference between the buy and the sell price?', 'The sell price is what a jeweller asks when you buy from them. The buy price is what a jeweller pays when you sell to them. The gap between the two is the spread, and Nafis reads it off the same board as the price.'],
         ['Why is the Nafis price different from the shop down the road?', 'Nafis shows an indicative price for tracking, built from the global ounce price, the market dollar and the sagha boards. A single shop can quote above or below it, so use the number as a reference when you ask for a quote, not as a promise.'],
@@ -85,7 +85,7 @@ export const FEATURES = [
       ],
       faq: [
         ['أي سعر للذهب يعرضه نفيس؟', 'سعر البيع والشراء المحلي للجرام لعيار ٢٤ و٢٢ و٢١ و١٨، ممزوجًا بين السعر العالمي ودولار الصاغة ليطابق صائغك.'],
-        ['ما البلاد التي يغطيها نفيس؟', 'مصر والخليج: السعودية والإمارات والكويت وقطر والبحرين وعُمان. يكتشف نفيس بلدك تلقائيًا أو تختاره بنفسك.'],
+        ['ما البلاد التي يغطيها نفيس؟', 'مصر والسعودية والإمارات والكويت وقطر والبحرين وعُمان والأردن ولبنان وفلسطين والمغرب وتونس وتركيا وبريطانيا ومنطقة اليورو والولايات المتحدة. يكتشف نفيس بلدك تلقائيًا أو تختاره بنفسك.'],
         ['هل أرى سعر الذهب دون إنترنت؟', 'نعم. الأسعار محفوظة على هاتفك، فيفتح التطبيق فورًا ويعمل دون اتصال.'],
         ['ما الفرق بين سعر البيع وسعر الشراء؟', 'سعر البيع هو ما يطلبه الصائغ حين تشتري منه، وسعر الشراء هو ما يدفعه حين تبيع له. والفرق بينهما هو الهامش، ويقرؤه نفيس من اللوحة نفسها التي يقرأ منها السعر.'],
         ['لماذا يختلف سعر نفيس عن محل قريب مني؟', 'يعرض نفيس سعرًا استرشاديًا للمتابعة، مبنيًا على سعر الأونصة العالمي ودولار السوق ولوحات الصاغة. وقد يطلب محل بعينه أعلى منه أو أقل، فاستخدم الرقم مرجعًا حين تسأل عن السعر لا وعدًا به.'],
