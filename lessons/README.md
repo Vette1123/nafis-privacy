@@ -34,3 +34,4 @@
 | 2026-12-17 | [The nav keeps the language the reader is shown](2026-12-17-nav-keeps-language.md) | Only the toggle changes language; the language shown carries to the next page via sessionStorage. |
 | 2026-12-25 | [No gold price table without a licence](2026-12-25-no-price-table-without-a-licence.md) | IMF asks for written permission, the mirror is 18 months old, the World Bank gold licence is unconfirmed; the page answers with what the app does |
 | 2026-12-27 | [The weekly recovery copy](2026-12-27-weekly-recovery-copy.md) | Said on the page before the first copy is kept; every page that promises a deletion time says it, in both languages |
+| 2026-12-28 | [Links on the narrowest phones](2026-12-28-links-on-the-narrowest-phones.md) | A tap target gets its height from padding, not only `min-height`. A menu is measured against its own bar. A page that does not scroll sideways can still cut a link off. |
