@@ -23,7 +23,7 @@ export const FEATURES = [
       lede: 'Not the far-off ounce price: the number your neighbourhood jeweller quotes, per gram, for the karat you actually buy.',
       points: [
         'Buy and sell price per gram for 24K, 22K, 21K and 18K.',
-        'Blends the international spot price with the local market dollar (دولار الصاغة), so the figure matches your jeweller rather than a far-off exchange.',
+        'Blends the international spot price with the local market dollar, so the figure matches your jeweller rather than a far-off exchange.',
         'Tuned for Egypt and the Gulf: Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain and Oman, each with its own karats.',
         'Gold coins (the pound, the half and the quarter) priced instantly.',
         'Prices are cached, so Nafis opens instantly and keeps working without a connection.',
@@ -33,7 +33,7 @@ export const FEATURES = [
       stepsH: 'How the price is made',
       steps: [
         'Nafis takes the global gold price per ounce from public sources.',
-        'It converts it to your currency at the market exchange rate (the market dollar, دولار الصاغة), not a fixed official rate.',
+        'It converts it to your currency at the market exchange rate (the market dollar), not a fixed official rate.',
         'On every refresh it calibrates against two independent sagha boards. When both agree, your per-karat price is the sagha price, and the buy and sell spread is read off the same board.',
         "Prices refresh every few minutes while the app is open, and the home screen shows the last update. Metals stop trading over the weekend, and Nafis labels the numbers as Friday's close.",
         'The prices are indicative, for tracking only, and may differ from your local shop. In the app, “How prices are calculated” (Settings, under About) explains each step.',
@@ -57,7 +57,7 @@ export const FEATURES = [
       ],
       sections: [
         ['Who it is for', 'The page suits anyone who buys, sells or simply watches gold in Egypt or the Gulf. A first-time buyer gets a reference before walking into a shop. A saver who buys a little every month can check the price in seconds. Someone who inherited jewellery can see roughly what a gram is quoted at today. The numbers are shown per gram and per karat because that is how local shops quote, so there is no conversion from ounces or dollars to do in your head.'],
-        ['A walk-through: checking 21K before you buy', 'Say you plan to buy a 21K piece in Egypt. Open Nafis, switch to 21K and read the sell price per gram in Egyptian pounds. Multiply it by the weight of the piece to get the gold value, and remember that the shop adds a making charge (مصنعية) on top. Now you can compare the jeweller\'s quote with a reference you looked up yourself. If the quote looks high, the fair price and fair making-charge coaches in the tools screen can help you judge it.'],
+        ['A walk-through: checking 21K before you buy', 'Say you plan to buy a 21K piece in Egypt. Open Nafis, switch to 21K and read the sell price per gram in Egyptian pounds. Multiply it by the weight of the piece to get the gold value, and remember that the shop adds a making charge on top. Now you can compare the jeweller\'s quote with a reference you looked up yourself. If the quote looks high, the fair price and fair making-charge coaches in the tools screen can help you judge it.'],
         ['What it does not do', 'Nafis does not set the price, and it does not promise that its number equals what your shop will charge today. The prices are indicative, for tracking only. The app does not predict where gold goes next and does not tell you to buy or sell. It also does not replace the quote you get across the counter; it gives you something to compare that quote against, which is the point of showing a local price rather than a global one.'],
       ],
     },
@@ -118,7 +118,7 @@ export const FEATURES = [
       description: 'Track the official dollar against the street dollar jewellers use, see a bank-by-bank buy and sell board, and get alerted when the gap widens.',
       lede: 'The gap between the two dollars moves local gold. Nafis puts both rates on one screen and tells you when the gap widens.',
       points: [
-        'Live currency rates, with the official dollar against the market (صاغة) dollar.',
+        'Live currency rates, with the official dollar against the market dollar.',
         'A bank-by-bank buy and sell board.',
         'In the app, a widening gap is explained as the point where local gold usually trades above its global price.',
         'Optional alert when the street-dollar gap widens.',
@@ -126,11 +126,11 @@ export const FEATURES = [
         'A chart that puts gold against the dollar, silver or Bitcoin on one axis.',
       ],
       faq: [
-        ['What is the street dollar in Nafis?', 'The market (صاغة) dollar rate, shown next to the official rate so you can see the gap between them.'],
+        ['What is the street dollar in Nafis?', 'The market dollar rate, shown next to the official rate so you can see the gap between them.'],
         ['Can Nafis warn me when the gap widens?', 'Yes. A widening street-dollar gap is one of the optional mood alerts.'],
         ['Does Nafis show bank rates?', 'Yes. There is a bank-by-bank buy and sell board for currencies.'],
         ['Why does the dollar gap matter for gold?', 'Local gold is priced from the global ounce converted at the market dollar. When the market dollar runs well above the official one, local gold usually trades above its global price. Nafis shows both dollars so you can see why the local number moved.'],
-        ['Is the street dollar the same as the black market rate?', 'In Nafis it is the market (صاغة) dollar rate that jewellers use to price gold, shown beside the official rate. It is a reference for reading gold, not a place to exchange money.'],
+        ['Is the street dollar the same as the black market rate?', 'In Nafis it is the market dollar rate that jewellers use to price gold, shown beside the official rate. It is a reference for reading gold, not a place to exchange money.'],
         ['Can I chart gold against the dollar?', 'Yes. The chart can put gold against the dollar, silver or Bitcoin on one axis, so you can see whether a rise in gold came from the metal or from the currency.'],
         ['Does Nafis tell me where to exchange dollars?', 'No. Nafis shows rates and a bank-by-bank board for reference. It does not recommend where or when to exchange.'],
       ],
@@ -284,7 +284,7 @@ export const FEATURES = [
       h1: 'Your gold, valued at what you would actually get back',
       title: 'Gold Portfolio Tracker with Resale Value | Nafis',
       description: 'Add your gold, silver and crypto and watch their real resale value update live, after the making charge. Record sales and set savings goals in Nafis.',
-      lede: 'The portfolio counts the making charge (مصنعية), so you see what you would collect today, not a number you will never see.',
+      lede: 'The portfolio counts the making charge, so you see what you would collect today, not a number you will never see.',
       points: [
         'Add gold, silver and crypto and watch their resale value update live, after the making charge.',
         'A photo for each piece, and a record when you sell one, with the profit or loss shown plainly.',
@@ -300,7 +300,7 @@ export const FEATURES = [
         'When you sell, record the price you got. The sale moves to your history with its real profit or loss.',
       ],
       faq: [
-        ['Does the portfolio value include the making charge?', 'Yes. Nafis shows resale value after the making charge (مصنعية), so you see what you would get back today.'],
+        ['Does the portfolio value include the making charge?', 'Yes. Nafis shows resale value after the making charge, so you see what you would get back today.'],
         ['Why is my portfolio worth less than I paid?', 'What you paid included the making charge and often VAT, and a shop buys gold back at its bid rate without either. Nafis shows that honest number, and its break-even screen tells you how much further the price must rise to cover what you paid.'],
         ['Can I track gold coins, bars, crypto and cash?', 'Yes. Pick a gold coin, gold bar or silver bar preset, or enter any piece by weight and karat. Crypto and cash in other currencies sit in the same portfolio.'],
         ['Can my family share one portfolio?', 'Yes, with Nafis Pro. A family vault is shared: everyone sees it, everyone can add pieces, and changes reach all of you.'],
@@ -708,11 +708,11 @@ export const FEATURES = [
       points: [
         'What is my gold worth: enter a weight and get its resale value today.',
         'Authenticity check: an Archimedes water test for karat.',
-        'Fair price and fair making-charge (مصنعية) coaches: a good deal or not?',
+        'Fair price and fair making-charge coaches: a good deal or not?',
         "Price diary: log a jeweller's quote, and learn later whether waiting was right.",
         'Break-even, buy-back cost, the gold-to-silver ratio and the cheapest form of gold.',
         'Gold against a bank certificate, and what cash loses while it sits.',
-        "Gam'eya (جمعية) and shabka planners, and a currency converter.",
+        "Gam'eya and shabka planners, and a currency converter.",
       ],
       stepsH: 'Is my gold real? The water test, step by step',
       steps: [
@@ -729,7 +729,7 @@ export const FEATURES = [
         ['Does Nafis help me judge a quote?', 'Yes. Fair price and fair making-charge coaches tell you whether a deal is good.'],
         ['Is the gold calculator value what a shop will pay me?', 'It is the resale value today, worked out from the weight you enter and the indicative price. A shop may offer a little more or less, so treat it as a reference for the conversation.'],
         ['What is the price diary?', 'A place to log a quote a jeweller gave you. Later you can see whether waiting turned out to be the right call.'],
-        ['What is a gam\'eya planner?', 'A tool that helps you plan a gam\'eya (جمعية), the rotating savings circle many families use, and see what it means for your savings.'],
+        ['What is a gam\'eya planner?', 'A tool that helps you plan a gam\'eya, the rotating savings circle many families use, and see what it means for your savings.'],
         ['Can the tools convert currencies?', 'Yes. There is a currency converter for quick conversions in your home currency.'],
       ],
       how: [
@@ -804,7 +804,7 @@ export const FEATURES = [
       points: [
         'A focused feed of gold, currency, central-bank, crypto and economy news for your region.',
         'Tap any story for a clean, native reader: no ads, no pop-ups.',
-        'An on-device summary (الخلاصة) gives you the gist in seconds.',
+        'An on-device summary gives you the gist in seconds.',
         'News is part of the one search across prices, tools, your pieces and the news.',
       ],
       faq: [
