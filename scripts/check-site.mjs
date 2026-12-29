@@ -5,6 +5,7 @@
 //   node scripts/check-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { strays } from './one-language.mjs';
 import { htmlFiles, readPage, repo } from './site-pages.mjs';
 
 const BASE = 'https://www.mohamedgado.com/projects/nafis';
@@ -74,6 +75,9 @@ for (const p of indexable) {
   // Images are same-origin on www: a src on github.io costs a second connection before the LCP image.
   if (/src="https:\/\/vette1123\.github\.io\/[^"]*go-img/.test(p.html)) bad(f, 'go-img image loads from github.io, use www.mohamedgado.com/projects/nafis/go-img/');
 }
+
+// One page, one language: menus, footers, labels and text (one-language.mjs says why).
+for (const p of pages) for (const s of strays(p.html)) bad(p.file, `wrong language, ${s}`);
 
 // Internal links: every link into this site must land on a real page.
 for (const p of pages) {

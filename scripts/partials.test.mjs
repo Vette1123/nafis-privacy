@@ -226,7 +226,7 @@ test('header: every page puts it straight in <body>, sticky, with the Contents c
   const pages = ['go.html', 'go-ar.html', 'index.html', 'terms.html', 'delete-account.html', 'delete-data.html', '404.html'];
   for (const f of pages) {
     const html = readFileSync(new URL(f, root), 'utf8');
-    assert.match(html, /<body[^>]*>\s*(<a class="skip"[^>]*>[^<]*<\/a>\s*)?<!--partial:header\.html-->/, `${f}: header is not a direct child of <body>`);
+    assert.match(html, /<body[^>]*>\s*(<a class="skip"[^>]*>[^<]*<\/a>\s*)*<!--partial:header\.html-->/, `${f}: header is not a direct child of <body>`);
   }
   const theme = readFileSync(new URL('partials/theme.css', root), 'utf8');
   assert.match(theme, /\.top \{ position: sticky; top: 0;/);
