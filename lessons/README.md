@@ -2,6 +2,8 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-31 | [A gold calculator page with no calculator](2026-12-31-gold-calculators.md) | A tax rule goes on a page only with the official text open; a build here also writes the portfolio's page list. |
+| 2026-12-31 | [One date for the policy](2026-12-31-one-policy-date.md) | A date written three times needs a test that compares the three. |
 | 2026-12-30 | [The invite record that stays after a deletion](2026-12-30-invite-record-after-deletion.md) | A change in what the server keeps is a change in every sentence about deletion. |
 | 2026-12-27 | [Two pages that did not match the app](2026-12-27-pages-against-the-app.md) | A page that sends a reader to the app says where the app works differently. |
 | 2026-12-26 | [One Pages build per push](2026-12-26-one-pages-build-per-push.md) | CI for the four app sites lives in masareef-privacy's shared workflows. |

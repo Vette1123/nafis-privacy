@@ -1,5 +1,6 @@
-// The two calculators on the feature pages: zakat (every zakat-calculator* page) and gold by weight
-// (gold-price-today). build-features.mjs places them; country-pages.mjs holds the rulings.
+// The calculators on the feature pages: zakat (every zakat-calculator* page), gold by weight
+// (gold-price-today), and buying and selling (gold-tools and gold-calculator-*). build-features.mjs
+// places them; country-pages.mjs holds the rulings, gold-pages.mjs the tax rules.
 //
 // Prices are the WORLD price converted at the published rate, fetched in the reader's browser and
 // always editable: in Egypt a jeweller's price can differ, and the page says so. Nothing typed is sent.
@@ -32,8 +33,8 @@ export function zakat(own, price, pure, by) {
 
 /** Browser. A typed number, Arabic or English digits: "1,234.5" and "12,5" both work. 0 when empty, NaN when it is not a number. */
 export function readNumber(s) {
-  s = s.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/٫/g, '.').replace(/[٬\s]/g, '').replace(/،/g, ',');
-  if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(',', '.');
+  s = s.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/٫/g, '.').replace(/\s/g, '').replace(/[٬،]/g, ',');
+  if (/^(\d+,\d{1,2}|0+,\d+)$/.test(s)) s = s.replace(',', '.');
   else if (/^\d{1,3}(,\d{2,3})*,\d{3}(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
   return /^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : NaN;
 }
@@ -174,6 +175,103 @@ export function zakatWidget(lang, cc = 'eg') {
             });
             form.addEventListener("submit",function(e){e.preventDefault()});
             load(function(x){live=x;put(".state",x?T.live:T.fail);fill();draw()});
+          })();
+        </script>
+      </section>`;
+}
+
+/**
+ * Browser. Buying: metal, making charge and tax. Selling used gold: the metal less a deduction per gram.
+ * `by`: making is per gram ('gram') or a percent of the metal ('pct'). `on`: tax falls on the making
+ * charge alone ('making') or on everything ('all'). Null until there is a weight and a price.
+ */
+export function goldDeal(d) {
+  if (!d.w || !d.price) return null;
+  const metal = d.w * d.price;
+  const making = d.by === 'pct' ? (metal * d.making) / 100 : d.making * d.w;
+  const tax = ((d.on === 'making' ? making : metal + making) * d.tax) / 100;
+  return { metal, making, tax, total: metal + making + tax, sell: Math.max(0, metal - d.cut * d.w) };
+}
+
+/** What a country's official text says, picked at the start. A country without one presets nothing. */
+export const TAX = { eg: { tax: 14, on: 'making' }, sa: { tax: 15, on: 'all' }, ae: { tax: 5, on: 'all' } };
+const START_KARAT = { eg: 21, sa: 21, ae: 22 };
+
+const B = {
+  ar: {
+    h: 'حاسبة سعر الذهب شراءً وبيعًا', karat: 'العيار', weight: 'الوزن بالجرام', price: 'سعر جرام العيار المختار', making: 'المصنعية', by: 'طريقة حساب المصنعية', perGram: 'مبلغ لكل جرام', pct: 'نسبة من قيمة الذهب',
+    tax: 'الضريبة ٪', on: 'الضريبة تُحسب على', onMaking: 'المصنعية فقط', onAll: 'الذهب والمصنعية', cut: 'خصم المحل لكل جرام عند البيع',
+    total: 'المطلوب عند الشراء', metal: 'قيمة الذهب', fee: 'المصنعية', taxed: 'الضريبة', sell: 'عند بيع ذهب مستعمل', start: 'اكتب الوزن لترى الحساب.', needPrice: 'اكتب سعر الجرام لنكمل الحساب.', sum: 'قيمة الذهب ثم المصنعية ثم الضريبة.',
+    ruled: 'نسبة الضريبة المكتوبة من النص الرسمي لهذا البلد. عدّلها إن كانت فاتورتك مختلفة.', open: 'لم نضع نسبة لهذا البلد لأننا لم نقرأ نصها الرسمي. اكتب النسبة المكتوبة في فاتورة محلّك.',
+  },
+  en: {
+    h: 'Gold calculator: buying and selling', karat: 'Karat', weight: 'Weight in grams', price: 'Price per gram of this karat', making: 'Making charge', by: 'Making charge is', perGram: 'An amount per gram', pct: 'A percent of the gold value',
+    tax: 'Tax %', on: 'Tax is charged on', onMaking: 'The making charge only', onAll: 'Gold and making charge', cut: 'Shop deduction per gram when selling',
+    total: 'Total to pay when buying', metal: 'Gold value', fee: 'Making charge', taxed: 'Tax', sell: 'Selling used gold', start: 'Enter a weight to see the sum.', needPrice: 'Enter a price per gram to go on.', sum: 'Gold value, then making charge, then tax.',
+    ruled: 'The tax rate filled in comes from this country’s official text. Change it if your invoice differs.', open: 'No rate is filled in for this country because we have not read its official text. Type the rate printed on your shop’s invoice.',
+  },
+};
+
+/** The buying and selling calculator, with one country picked. */
+export function buyWidget(lang, cc = 'eg') {
+  const t = T[lang];
+  const b = B[lang];
+  const rule = TAX[cc] ?? { tax: '', on: 'all' };
+  const karat0 = START_KARAT[cc] ?? 21;
+  const radios = (name, list, on) => list.map(([v, label]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''} />${label}</label>`).join('');
+  return `
+      <section class="sec">
+        <style>${CSS}</style>
+        <h2>${b.h}</h2>
+        <form class="calc two">
+          <div class="in">
+            ${picker(lang, cc)}
+            <fieldset><legend>${b.karat}</legend><div class="opts">${radios('k', KARATS.map((k) => [k, karat(k, lang)]), karat0)}</div></fieldset>
+            <div class="grid">${field('w', b.weight, num(10, lang))}${field('pg', b.price)}</div>
+            <p class="note state">${t.wait}</p>
+            <fieldset><legend>${b.by}</legend><div class="opts">${radios('by', [['gram', b.perGram], ['pct', b.pct]], 'gram')}</div></fieldset>
+            <div class="grid">${field('making', b.making)}${field('tax', b.tax, num(rule.tax, lang))}</div>
+            <fieldset><legend>${b.on}</legend><div class="opts">${radios('on', [['making', b.onMaking], ['all', b.onAll]], rule.on)}</div><p class="note rule">${TAX[cc] ? b.ruled : b.open}</p></fieldset>
+            ${field('cut', b.cut)}
+          </div>
+          <div class="out"><div><p>${b.total}</p><p class="big" data-empty>—</p><p class="say">${b.start}</p>
+            <dl><div><dt>${b.metal}</dt><dd>—</dd></div><div><dt>${b.fee}</dt><dd>—</dd></div><div><dt>${b.taxed}</dt><dd>—</dd></div><div><dt>${b.sell}</dt><dd>—</dd></div></dl>
+            <p class="note">${t.privacy} ${credit(t)}</p><p class="sr" role="status"></p></div></div>
+        </form>
+        <script>
+          (function () {
+            ${shared(lang)}
+            var deal=${goldDeal},B=${JSON.stringify(b)},R=${JSON.stringify(TAX)},typed=false,wait;
+            function put(s,v){form.querySelector(s).textContent=v}
+            function fill(){
+              if(!live||typed)return;
+              var rate=live.rates[C[el("cc").value].cur],p=/KWD|BHD|OMR|JOD/.test(C[el("cc").value].cur)?3:2;
+              el("pg").value=rate?show(live.gold*rate*el("k").value/24,lang,p):"";
+            }
+            function draw(){
+              var bad=mark(form,read),r=bad?null:deal({w:read(el("w").value),price:read(el("pg").value),making:read(el("making").value),by:el("by").value,tax:read(el("tax").value),on:el("on").value,cut:read(el("cut").value)});
+              var d=form.querySelectorAll("dd");
+              ["metal","making","tax","sell"].forEach(function(n,i){d[i].textContent=r?money(r[n]):"—"});
+              var big=form.querySelector(".big");big.textContent=r?money(r.total):"—";big.toggleAttribute("data-empty",!r);
+              put(".say",bad?T.digits:r?B.sum:!read(el("w").value)?B.start:B.needPrice);
+              clearTimeout(wait);wait=setTimeout(function(){put(".sr",bad?T.digits:r?B.total+": "+big.textContent:"")},800);
+            }
+            form.addEventListener("input",function(e){
+              var n=e.target.name;
+              if(n==="pg")typed=e.target.value!=="";
+              if(n==="cc"){
+                var x=R[e.target.value];
+                el("tax").value=x?show(x.tax,lang,0):"";
+                el("on").value=x?x.on:"all";
+                el("cut").value="";if(el("by").value==="gram")el("making").value="";
+                put(".rule",x?B.ruled:B.open);
+              }
+              if(n==="cc"||n==="k"){typed=false;el("pg").value="";fill()}
+              draw();
+            });
+            form.addEventListener("submit",function(e){e.preventDefault()});
+            load(function(x){live=x;put(".state",x?T.live:T.fail);fill();draw()});
+            draw();
           })();
         </script>
       </section>`;

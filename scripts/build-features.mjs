@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyPartials, css, localImages, SITE } from './partials.mjs';
 import { FEATURES, UI } from './features-data.mjs';
-import { goldWidget, zakatWidget } from './calculators.mjs';
+import { buyWidget, goldWidget, zakatWidget } from './calculators.mjs';
 import { BASE, cards, crumbs, cta, esc, faqHtml, featureUrl, featuresUrl, graph, shell, shot, stores } from './components.mjs';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,6 +41,7 @@ const STEPS_CSS = '.steps{counter-reset:step}.steps li{counter-increment:step;di
 /** The live calculator a page carries, if any. `cc` or `calc`: the country picked at the start. */
 function widget(lang, f) {
   if (f.slug === 'gold-price-today') return goldWidget(lang);
+  if (f.gold) return buyWidget(lang, f.gold);
   const cc = f.cc ?? f.calc;
   return cc ? zakatWidget(lang, cc) : '';
 }
@@ -48,7 +49,7 @@ function widget(lang, f) {
 /** Where a country page's rulings were read. */
 const sources = (lang, ui, f) => (f.sources ? `
       <section class="sec">
-        <h2>${esc(ui.sourcesH)}</h2>
+        <h2>${esc(f.sourcesH?.[lang] ?? ui.sourcesH)}</h2>
         <ul class="points">
 ${f.sources.map(([href, ar, en]) => `          <li><span><a href="${esc(href)}" rel="nofollow noopener">${esc(lang === 'ar' ? ar : en)}</a></span></li>`).join('\n')}
         </ul>
@@ -64,7 +65,7 @@ function featurePage(lang, f) {
   const body = `${head(lang, ui, { trail: [trail[0], trail[1], [c.name]], h1: c.h1, lede: c.lede, campaign: `feature-${f.slug}`, shotFile: f.shot, shotAlt: f.shot && ui.shotAlt[f.shot] })}
 ${widget(lang, f)}
       <section class="sec">
-        <h2>${esc(f.cc ? ui.ruleH : ui.whatH)}</h2>
+        <h2>${esc(c.pointsH ?? (f.cc ? ui.ruleH : ui.whatH))}</h2>
         <ul class="points">
 ${c.points.map((p) => `          <li>${esc(p)}</li>`).join('\n')}
         </ul>

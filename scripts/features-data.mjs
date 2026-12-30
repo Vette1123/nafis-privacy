@@ -9,12 +9,13 @@
 // `related` are slugs of other features, shown as cards under the FAQ.
 
 import { COUNTRY_PAGES } from './country-pages.mjs';
+import { GOLD_PAGES } from './gold-pages.mjs';
 
 export const FEATURES = [
   {
     slug: 'gold-price-today',
     shot: 'home',
-    related: ['street-dollar', 'gold-portfolio', 'gold-news', 'zakat-calculator-egypt', 'zakat-calculator-saudi-arabia'],
+    related: ['gold-tools', 'gold-calculator-egypt', 'gold-calculator-saudi-arabia', 'gold-calculator-uae', 'street-dollar', 'gold-portfolio', 'gold-news', 'zakat-calculator-egypt', 'zakat-calculator-saudi-arabia'],
     en: {
       name: 'Gold price today',
       h1: "Today's gold price, the way your market trades it",
@@ -698,13 +699,16 @@ export const FEATURES = [
   {
     slug: 'gold-tools',
     shot: 'calculator',
-    related: ['gold-portfolio', 'zakat-calculator', 'gold-price-today', 'zakat-calculator-egypt', 'zakat-calculator-jordan'],
+    gold: 'eg',
+    sources: GOLD_PAGES.flatMap((p) => p.sources),
+    sourcesH: GOLD_PAGES[0].sourcesH,
+    related: ['gold-calculator-egypt', 'gold-calculator-saudi-arabia', 'gold-calculator-uae', 'gold-portfolio', 'zakat-calculator', 'gold-price-today', 'zakat-calculator-egypt', 'zakat-calculator-jordan'],
     en: {
       name: 'Gold calculators and tools',
       h1: 'A tool for every gold question',
-      title: 'Gold Calculator: Resale Value and Fair Price | Nafis',
-      description: 'Enter a weight and get its resale value today. Plus a water-test authenticity check, fair price and making-charge coaches, break-even and more in Nafis.',
-      lede: '"What is my gold worth?" is one screen away, with a tool for the questions that come after it.',
+      title: 'Gold Calculator: Making Charge, Tax, Resale | Nafis',
+      description: 'Work out what gold costs with the making charge and tax, or what used gold is worth, for 24K, 22K, 21K and 18K. Free calculator with a live price.',
+      lede: 'Work out the price of a piece here, buying or selling. The Nafis app holds more tools for the questions that come after.',
       points: [
         'What is my gold worth: enter a weight and get its resale value today.',
         'Authenticity check: an Archimedes water test for karat.',
@@ -748,9 +752,9 @@ export const FEATURES = [
     ar: {
       name: 'حاسبات وأدوات الذهب',
       h1: 'أداة لكل سؤال عن الذهب',
-      title: 'حاسبة الذهب: القيمة عند البيع والسعر العادل | نفيس',
-      description: 'اكتب الوزن واعرف قيمته عند البيع اليوم. وفحص الأصالة باختبار الماء، ومدرّب السعر والمصنعية العادلين، ونقطة التعادل وغيرها في نفيس.',
-      lede: '«ذهبي بكام؟» على بعد شاشة واحدة، ومعها أداة لكل سؤال يلي ذلك.',
+      title: 'حاسبة الذهب بالمصنعية والضريبة: شراء وبيع | نفيس',
+      description: 'احسب ثمن الذهب بالمصنعية والضريبة، أو قيمة الذهب المستعمل عند البيع، لعيار ٢٤ و٢٢ و٢١ و١٨. حاسبة مجانية بسعر الجرام الآن.',
+      lede: 'احسب هنا ثمن القطعة عند الشراء أو البيع. وفي تطبيق نفيس أدوات أخرى للأسئلة التي تلي ذلك.',
       points: [
         'ذهبي بكام؟ اكتب الوزن واعرف قيمته عند البيع اليوم.',
         'فحص الأصالة: اختبار أرخميدس بإزاحة الماء لعيار القطعة.',
@@ -867,6 +871,7 @@ export const FEATURES = [
     },
   },
   ...COUNTRY_PAGES,
+  ...GOLD_PAGES,
 ];
 
 // Words that are not per-feature: both languages, one place.
