@@ -2,6 +2,7 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-30 | [The invite record that stays after a deletion](2026-12-30-invite-record-after-deletion.md) | A change in what the server keeps is a change in every sentence about deletion. |
 | 2026-12-27 | [Two pages that did not match the app](2026-12-27-pages-against-the-app.md) | A page that sends a reader to the app says where the app works differently. |
 | 2026-12-26 | [One Pages build per push](2026-12-26-one-pages-build-per-push.md) | CI for the four app sites lives in masareef-privacy's shared workflows. |
 | 2026-12-25 | [Phone tables are one card per row](2026-12-25-phone-tables-as-cards.md) | A fix in one privacy repo is owed to the other three; open the screenshot, passing checks missed a broken caption. |
