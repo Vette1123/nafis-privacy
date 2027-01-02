@@ -4,6 +4,8 @@
 .head .lede { max-width: 56ch; }
 .head.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 48px; align-items: center; }
 .shot { justify-self: center; width: min(100%, 280px); margin: 0; }
+.shot a { display: block; border-radius: 36px; transition: transform 220ms var(--ease); -webkit-tap-highlight-color: transparent; }
+.shot a:active { transform: scale(0.98); }
 .shot img { display: block; width: 100%; height: auto; }
 .points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .points li { padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); color: var(--soft); line-height: 1.8; }

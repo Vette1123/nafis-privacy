@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { FEATURES, UI } from './features-data.mjs';
 import { COUNTRY_PAGES } from './country-pages.mjs';
 import { buildAll } from './build-features.mjs';
+import { GO } from './components.mjs';
 
 const slugs = new Set(FEATURES.map((f) => f.slug));
 
@@ -31,6 +32,22 @@ test('one page per feature per language, plus both hubs', () => {
   const files = [...buildAll().keys()];
   assert.equal(files.length, FEATURES.length * 2 + 2);
   assert.ok(files.includes('features/index.html') && files.includes('features/en/index.html'));
+});
+
+// On Rafiq's pages, the same template, five people tapped the phone picture again and again and nothing happened.
+test('the phone picture is a link to the install page, in the page\'s language', () => {
+  let seen = 0;
+  for (const [file, html] of buildAll()) {
+    for (const [, figure] of html.matchAll(/<figure class="shot"([\s\S]*?)<\/figure>/g)) {
+      const lang = file.startsWith('features/en/') ? 'en' : 'ar';
+      const link = figure.match(/^ data-place="shot"><a href="([^"]+)" aria-label="([^"]+)"><picture>/);
+      assert.ok(link, `${file}: the picture is not a link`);
+      assert.equal(link[1], GO[lang], file);
+      assert.ok(link[2].startsWith(`${UI[lang].downloadAria}: `), `${file}: ${link[2]}`);
+      seen += 1;
+    }
+  }
+  assert.ok(seen >= 14, `only ${seen} pictures checked`);
 });
 
 test('optional steps render as an ordered How it works list, in both languages or neither', () => {

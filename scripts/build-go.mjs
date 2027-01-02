@@ -17,6 +17,8 @@ const site = `https://vette1123.github.io/${c.slug}-privacy/`
 // Pictures load from github.io on both hosts: the proxy only maps the pages.
 // Same origin as the page on www (the proxy edge-caches go-img/): no second connection before the hero image.
 const img = `https://www.mohamedgado.com/projects/${c.slug}/go-img/`
+// <name>-en is the same screen of the English app (`pnpm site:go-art` draws both sets).
+const screen = (l, f) => img + f + (l === 'en' ? '-en' : '')
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 const tpl = fs.readFileSync(path.join(repo, 'go.template.html'), 'utf8')
 
@@ -44,7 +46,7 @@ function ld(l) {
     installUrl: base + (l === 'ar' ? 'go-ar' : 'go'),
     sameAs: APP_SAME_AS,
     image: site + 'icon.png',
-    screenshot: t.features.map(([f]) => `${img}${f}-720.webp`),
+    screenshot: t.features.map(([f]) => `${screen(l, f)}-720.webp`),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: t.features.map(([, , h]) => h),
     author: { '@id': 'https://www.mohamedgado.com/#person' },
@@ -66,7 +68,7 @@ function ld(l) {
   const webpage = {
     '@type': 'WebPage', '@id': self + '#webpage', url: self, name: t.title, description: t.description, inLanguage: l,
     isPartOf: { '@id': website['@id'] }, breadcrumb: { '@id': crumbs['@id'] }, mainEntity: { '@id': app['@id'] },
-    primaryImageOfPage: { '@type': 'ImageObject', url: `${img}${t.features[0][0]}-720.webp`, width: 720, height: 1477 },
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${screen(l, t.features[0][0])}-720.webp`, width: 720, height: 1503 },
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': [webpage, app, crumbs, website, person] }).replaceAll('<', '\\u003c')
 }
@@ -102,8 +104,8 @@ function page(l) {
     `<link rel="preconnect" href="https://www.mohamedgado.com" />`,
   ].join('\n    ')
   const pic = (f, sizes, alt, cls, lazy) =>
-    `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" srcset="${img}${f}-480.avif 480w, ${img}${f}-720.avif 720w" sizes="${sizes}" />` +
-    `<img src="${img}${f}-480.webp" srcset="${img}${f}-480.webp 480w, ${img}${f}-720.webp 720w" sizes="${sizes}" width="480" height="983" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async" /></picture>`
+    `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" srcset="${screen(l, f)}-480.avif 480w, ${screen(l, f)}-720.avif 720w" sizes="${sizes}" />` +
+    `<img src="${screen(l, f)}-480.webp" srcset="${screen(l, f)}-480.webp 480w, ${screen(l, f)}-720.webp 720w" sizes="${sizes}" width="480" height="1002" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async" /></picture>`
   const badges =
     `<a class="apple" href="${c.apple}?ct=card-qr"><img src="${img}app-store-en.svg" width="156" height="52" alt="${esc(t.apple)}" /></a>` +
     `<a class="play" href="${c.play}&amp;referrer=utm_source%3Dcard%26utm_medium%3Dqr"><img src="${img}google-play-${l}.png" width="197" height="76" alt="${esc(t.play)}" /></a>`

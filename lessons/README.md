@@ -2,6 +2,7 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2027-01-02 | [The picture people tap](2027-01-02-the-picture-people-tap.md) | A large picture of the app is a link; a fault found on one app site is looked up on the other two the same day. |
 | 2026-12-31 | [A gold calculator page with no calculator](2026-12-31-gold-calculators.md) | A tax rule goes on a page only with the official text open; a build here also writes the portfolio's page list. |
 | 2026-12-31 | [One date for the policy](2026-12-31-one-policy-date.md) | A date written three times needs a test that compares the three. |
 | 2026-12-30 | [The invite record that stays after a deletion](2026-12-30-invite-record-after-deletion.md) | A change in what the server keeps is a change in every sentence about deletion. |

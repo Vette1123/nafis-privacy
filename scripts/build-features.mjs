@@ -27,7 +27,7 @@ function head(lang, ui, { trail, h1, lede, campaign, shotFile, shotAlt }) {
           <p class="lede rise d1">${esc(lede)}</p>
           ${stores(lang, ui, campaign, 'hero')}
           <p class="meta">${esc(ui.ctaMeta)}</p>
-        </div>${shotFile ? `\n        ${shot(shotFile, shotAlt)}` : ''}
+        </div>${shotFile ? `\n        ${shot(lang, ui, shotFile, shotAlt)}` : ''}
       </div>`;
 }
 

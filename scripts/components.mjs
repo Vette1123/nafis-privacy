@@ -32,8 +32,11 @@ export function stores(lang, ui, campaign, place, medium = 'feature_page') {
         </nav>`;
 }
 
-export const shot = (file, alt) =>
-  `<figure class="shot"><picture><source type="image/avif" srcset="${IMG}${file}-480.avif 480w, ${IMG}${file}-720.avif 720w" sizes="280px" /><img src="${IMG}${file}-480.webp" srcset="${IMG}${file}-480.webp 480w, ${IMG}${file}-720.webp 720w" sizes="280px" width="480" height="985" alt="${esc(alt)}" decoding="async" /></picture></figure>`;
+// <name>-en is the same screen of the English app (`pnpm site:go-art` draws both sets).
+const pic = (lang, file) => (lang === 'en' ? `${file}-en` : file);
+// The picture is a link: people tap it. header.js sends a phone on to its own store.
+export const shot = (lang, ui, file, alt) =>
+  `<figure class="shot" data-place="shot"><a href="${GO[lang]}" aria-label="${esc(`${ui.downloadAria}: ${alt}`)}"><picture><source type="image/avif" srcset="${IMG}${pic(lang, file)}-480.avif 480w, ${IMG}${pic(lang, file)}-720.avif 720w" sizes="280px" /><img src="${IMG}${pic(lang, file)}-480.webp" srcset="${IMG}${pic(lang, file)}-480.webp 480w, ${IMG}${pic(lang, file)}-720.webp 720w" sizes="280px" width="480" height="1002" alt="${esc(alt)}" decoding="async" /></picture></a></figure>`;
 
 export const crumbs = (ui, items) =>
   `<nav class="crumbs" aria-label="${esc(ui.breadcrumb)}"><ol>${items.map(([label, href]) => (href ? `<li><a href="${href}">${esc(label)}</a></li>` : `<li aria-current="page">${esc(label)}</li>`)).join('')}</ol></nav>`;
