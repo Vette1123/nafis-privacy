@@ -42,9 +42,9 @@
       "alert": "Gold 21K hit your target price",
       "when": "now",
       "place": "Gold price now",
-      "meta": "24K · per gram · Egypt",
+      "meta": "21K · per gram · Egypt",
       "tag": "Buy and sell",
-      "time": "6,800",
+      "time": "5,950",
       "ampm": "EGP"
     },
     "features": [
@@ -201,9 +201,9 @@
       "alert": "ذهب عيار 21 وصل إلى السعر الذي حدّدته",
       "when": "الآن",
       "place": "سعر الذهب الآن",
-      "meta": "عيار 24 · للجرام · مصر",
+      "meta": "عيار 21 · للجرام · مصر",
       "tag": "بيع وشراء",
-      "time": "6,800",
+      "time": "5,950",
       "ampm": "ج.م"
     },
     "features": [
